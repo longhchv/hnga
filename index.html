@@ -66,7 +66,7 @@ main{padding:22px 20px 80px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .grid:has(.kpi){grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
-.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.kpi b{display:block;font-size:clamp(19px,5.2vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
 .kpi span{color:var(--soft);font-size:14px}
 .kpi.alert b{color:var(--red)}
 .sec{margin:26px 0 10px;font-size:19px;font-weight:700}
