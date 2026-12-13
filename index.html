@@ -105,6 +105,8 @@ label.f input,label.f select,label.f textarea,input.in,select.in{font-size:16px;
 .lead{display:grid;gap:6px}
 .lead .r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center}
 .medal{font-weight:800;color:var(--red)}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.phg figure{margin:0}.phb{padding:0;border:0;background:none;cursor:zoom-in;width:100%;display:block}.phg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin:0}.phg figcaption{font-size:13px;margin-top:3px;line-height:1.35}
+.aud{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.aud audio{max-width:100%;height:40px}h2.yr{margin:18px 0 8px;color:var(--green)}
 .tl{border-left:3px solid var(--green);padding-left:16px;display:grid;gap:14px}
 .tl .item{position:relative}.tl .item::before{content:"";position:absolute;left:-25px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
 .tl img{max-width:100%;border-radius:10px;margin-top:8px}
@@ -151,7 +153,8 @@ const LOGO=document.querySelector('.logo').src;
 let TODAY='2027-06-15', CURQ=1, YEAR=2027;
 const PREVM=()=>{const y=+TODAY.slice(0,4),m=+TODAY.slice(5,7);return m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0')};
 function useRealDate(){const d=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);TODAY=d;YEAR=+d.slice(0,4);CURQ=Math.floor((+d.slice(5,7)-1)/3)}
-function realSeed(){const s=seed();const keep=new Set(['people','clubs']);['courses','golfers','goals','tasks','directives','meetings','tours','hTours','reports','stories','offers','claims','bookings','kids','msgs','polls','res','ctasks'].forEach(k=>s[k]=[]);
+function realSeed(){const s=seed();const keep=new Set(['people','clubs']);['courses','golfers','goals','tasks','directives','meetings','tours','hTours','reports','stories','offers','claims','bookings','kids','msgs','polls','res','ctasks','posts'].forEach(k=>s[k]=[]);
+ s.events=[{id:'ev-nk3',scope:'hoi',y:2021,d:'',title:'Đại hội Nhiệm kỳ III (2021–2026)',place:'Hà Nội',guess:false,desc:'Từ đầu nhiệm kỳ III, hội viên chính thức của Hội là các CLB golf hoạt động trên địa bàn Hà Nội.',by:'Văn phòng Hội',st:'ok',photos:[],audios:[]},{id:'ev-nk4',scope:'hoi',y:2026,d:'2026-12-12',title:'Đại hội Đại biểu lần thứ IV, nhiệm kỳ 2026–2031',place:'Hà Nội',guess:false,desc:'Đại hội diễn ra từ ngày 10 đến 12/12/2026, bầu Ban Chấp hành khóa IV và thông qua Nghị quyết Đại hội.',by:'Văn phòng Hội',st:'ok',photos:[],audios:[]}];
  s.ledger=s.ledger.filter(e=>e.c==='Hội phí CLB');s.clubs.forEach(c=>c.members=0);s.audit=[];return s}
 const KEY='hnga-demo-v1';
 const ROLES={BTV:'Ban Thường vụ',BCH:'Ủy viên Ban Chấp hành',TTK:'Ban Tổng Thư ký',BKT:'Ban Kiểm tra',KT:'Kế toán / Văn phòng',CLB:'Quản trị CLB',GF:'Golfer hội viên'};
@@ -254,7 +257,8 @@ const stories=[
 {id:'s2',scope:'hoi',y:2021,title:'Đại hội Nhiệm kỳ III',body:'Hội chuyển sang mô hình hội viên là các CLB.',by:'Văn phòng Hội',st:'ok',img:''},
 {id:'s3',scope:'hoi',y:2026,title:'Đại hội Nhiệm kỳ IV',body:'Đại hội Đại biểu lần thứ IV, nhiệm kỳ 2026–2031, thông qua 5 định hướng trọng tâm.',by:'Văn phòng Hội',st:'ok',img:''}];
 const offers=[{id:'o1',by:'Đối tác ngân hàng (mẫu)',t:'Hoàn 5% chi tiêu tại sân golf khi thanh toán bằng thẻ đồng thương hiệu',until:'2027-12-31'},{id:'o2',by:'Hãng dụng cụ golf (mẫu)',t:'Giảm 15% gậy và túi golf cho hội viên',until:'2027-09-30'},{id:'o3',by:'Học viện golf (mẫu)',t:'Tặng 1 buổi kiểm tra swing cho con em hội viên',until:'2027-12-31'}];
-return {v:3,me:{role:'BTV',pid:'p1',club:'k1',gf:'m1'},people,clubs,courses,golfers,goals,tasks,directives,meetings,ledger,audit,tours:[],hTours,reports,stories,offers,claims:[],bookings:[],kids:[]};
+const posts=[{id:'po-m1',scope:'hoi',type:'hk',title:'Những ngày đầu của Hội (bài mẫu)',body:'Đây là bài mẫu để xem cách hiển thị mục Bài viết. Hội viên qua các thời kỳ có thể gửi hồi ký về những ngày đầu thành lập, các giải đấu đáng nhớ, những người đã gắn bó với phong trào golf Thủ đô. Bài được Ban biên tập duyệt trước khi đăng.',by:'Hội viên mẫu',d:'2027-05-20',st:'ok'},{id:'po-m2',scope:'k1',type:'cn',title:'Cảm nghĩ sau giải truyền thống (bài mẫu)',body:'Bài mẫu trong trang lịch sử của CLB.',by:'Hội viên mẫu',d:'2027-04-02',st:'ok'}];
+return {v:4,posts,me:{role:'BTV',pid:'p1',club:'k1',gf:'m1'},people,clubs,courses,golfers,goals,tasks,directives,meetings,ledger,audit,tours:[],hTours,reports,stories,offers,claims:[],bookings:[],kids:[]};
 }
 let S=seed();
 const save=()=>schedule();
@@ -485,16 +489,133 @@ V['bao-cao-clb']=()=>{
  return h;
 };
 
-function storyList(scope){
- const list=S.stories.filter(s=>s.scope===scope&&s.st==='ok').sort((a,b)=>a.y-b.y);
- return `<div class="row sp" style="margin-bottom:12px"><span class="muted">${list.length} câu chuyện đã đăng</span><button class="btn g" data-act="newStory" data-id="${scope}">Đóng góp câu chuyện</button></div><div class="tl">${list.map(s=>`<div class="item"><span class="tag n">${s.y}</span><h3 style="margin-top:6px">${esc(s.title)}</h3><p style="margin:4px 0">${esc(s.body)}</p>${s.img?`<img src="${s.img}" alt="${esc(s.title)}">`:''}<p class="muted" style="margin:6px 0 0">Đóng góp: ${esc(s.by)}</p></div>`).join('')||'<p class="empty">Chưa có câu chuyện nào.</p>'}</div>`;
+/* ===== Lịch sử · Hành trình ký ức (Hội và từng CLB) ===== */
+const HTYPE={hk:'Hồi ký',cn:'Cảm nghĩ'};
+const scopeName=s=>s==='hoi'?'Hội Golf TP Hà Nội':C(s).name;
+const canModScope=s=>can('mod')||(me().role==='CLB'&&me().club===s);
+const evDate=e=>e.d?dmy(e.d):String(e.y);
+const fmtDur=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function histInit(){
+ if(!S.events){S.events=(S.stories||[]).map(s=>({id:'ev-'+s.id,scope:s.scope,y:s.y,d:'',title:s.title,place:'',guess:false,desc:s.body,by:s.by,st:s.st,photos:s.img?[{id:'ph-'+s.id,img:s.img,cap:'',by:s.by,st:'ok',consent:!!s.consent,kids:!!s.kids}]:[],audios:[]}));
+  const nk4=S.events.find(e=>e.title==='Đại hội Nhiệm kỳ IV');if(nk4){nk4.d='2026-12-12';nk4.place='Hà Nội';nk4.title='Đại hội Đại biểu lần thứ IV, nhiệm kỳ 2026–2031'}}
+ if(!S.posts)S.posts=[];
+}
+function photoGrid(e,showWait){
+ const ph=e.photos.filter(p=>showWait||p.st==='ok');if(!ph.length)return '';
+ return `<div class="phg">${ph.map(p=>`<figure><button type="button" class="phb" data-hact="zoom" data-ev="${e.id}" data-id="${p.id}" aria-label="Xem ảnh lớn${p.cap?': '+esc(p.cap):''}"><img src="${p.img}" alt="${esc(p.cap||e.title)}" loading="lazy"></button><figcaption>${p.cap?esc(p.cap)+'<br>':''}<span class="muted">Ảnh: ${esc(p.by)}</span>${p.st==='wait'?' <span class="tag r">chờ duyệt</span>':''}</figcaption></figure>`).join('')}</div>`;
+}
+function audioList(e,showWait){
+ const au=e.audios.filter(a=>showWait||a.st==='ok');if(!au.length)return '';
+ return au.map(a=>`<div class="aud"><audio controls preload="none" src="${a.src}"></audio><span class="muted">Ghi âm: ${esc(a.by)} · ${fmtDur(a.dur)}</span>${a.st==='wait'?' <span class="tag r">chờ duyệt</span>':''}</div>`).join('');
+}
+function eventCard(e){
+ const nWait=e.photos.filter(p=>p.st==='wait').length+e.audios.filter(a=>a.st==='wait').length;
+ return `<div class="item ev"><div class="row sp"><span class="tag n">${evDate(e)}</span>${nWait&&canModScope(e.scope)?`<span class="tag r">${nWait} mục chờ duyệt</span>`:''}</div>
+ <h3 style="margin-top:6px">${esc(e.title)}</h3>
+ ${e.place?`<p class="muted" style="margin:2px 0">📍 ${esc(e.place)}${e.guess?' <span class="tag">dự đoán</span>':''}</p>`:''}
+ ${e.desc?`<p style="margin:6px 0">${esc(e.desc)}</p>`:''}
+ ${photoGrid(e,false)}${audioList(e,false)}
+ <p class="muted" style="margin:8px 0 0">Người tạo sự kiện: ${esc(e.by)} · ${e.photos.filter(p=>p.st==='ok').length} ảnh · ${e.audios.filter(a=>a.st==='ok').length} ghi âm</p>
+ <div class="row" style="margin-top:8px"><button class="btn o s" data-hact="addPhoto" data-id="${e.id}">Góp ảnh</button><button class="btn o s" data-hact="rec" data-id="${e.id}">Ghi âm kể chuyện</button></div></div>`;
+}
+function timelineHtml(scope){
+ const list=S.events.filter(e=>e.scope===scope&&e.st==='ok').sort((a,b)=>(a.d||a.y+'-00')<(b.d||b.y+'-00')?-1:1);
+ let h='',yr=null;
+ list.forEach(e=>{if(e.y!==yr){if(yr!==null)h+='</div>';yr=e.y;h+=`<h2 class="sec yr">${yr}</h2><div class="tl">`}h+=eventCard(e)});
+ if(yr!==null)h+='</div>';
+ return h||'<p class="empty">Chưa có sự kiện nào. Hãy là người đầu tiên đóng góp.</p>';
+}
+function postsHtml(scope){
+ const f=ui.sel.pt||'all';
+ const list=S.posts.filter(p=>p.scope===scope&&p.st==='ok'&&(f==='all'||p.type===f)).sort((a,b)=>a.d<b.d?1:-1);
+ return `<div class="row" style="margin-bottom:12px">${[['all','Tất cả'],['hk','Hồi ký'],['cn','Cảm nghĩ']].map(([k,n])=>`<button class="btn ${f===k?'g':'o'} s" data-hact="pt" data-id="${k}">${n}</button>`).join('')}</div>
+ <div class="list">${list.map(p=>`<article class="item"><div class="row sp"><span class="tag n">${HTYPE[p.type]}</span><span class="muted">${dmy(p.d)}</span></div><h3 style="margin-top:6px">${esc(p.title)}</h3>${p.body.length>420?`<p style="margin:6px 0;white-space:pre-line">${esc(p.body.slice(0,420))}…</p><details><summary>Đọc tiếp</summary><p style="white-space:pre-line">${esc(p.body.slice(420))}</p></details>`:`<p style="margin:6px 0;white-space:pre-line">${esc(p.body)}</p>`}<p class="muted" style="margin:6px 0 0">Tác giả: ${esc(p.by)}</p></article>`).join('')||'<p class="empty">Chưa có bài viết nào.</p>'}</div>`;
+}
+function pendingHtml(scopes){
+ const inS=x=>scopes.includes(x.scope);
+ const evs=S.events.filter(e=>inS(e)&&e.st==='wait');
+ const items=[];
+ S.events.filter(e=>inS(e)&&e.st==='ok').forEach(e=>{e.photos.filter(p=>p.st==='wait').forEach(p=>items.push({k:'ph',e,p}));e.audios.filter(a=>a.st==='wait').forEach(a=>items.push({k:'au',e,a}))});
+ const posts=S.posts.filter(p=>inS(p)&&p.st==='wait');
+ if(!evs.length&&!items.length&&!posts.length)return '<p class="empty">Không có gì chờ duyệt.</p>';
+ const btn=(k,id,ev)=>`<div class="row"><button class="btn g s" data-hact="ok" data-k="${k}" data-id="${id}" data-ev="${ev||''}">Duyệt đăng</button><button class="btn r s" data-hact="no" data-k="${k}" data-id="${id}" data-ev="${ev||''}">Từ chối</button></div>`;
+ const cons=p=>`<p class="muted">${p.consent?'Đã xác nhận người trong ảnh đồng ý':'Chưa xác nhận đồng ý'}${p.kids?' · Có các bạn nhỏ, phụ huynh đã đồng ý':''}</p>`;
+ return `<div class="list">
+ ${evs.map(e=>`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Sự kiện mới · ${esc(scopeName(e.scope))}</p><h3>${esc(e.title)} · ${evDate(e)}</h3>${e.place?`<p class="muted">📍 ${esc(e.place)}${e.guess?' (dự đoán)':''}</p>`:''}<p>${esc(e.desc)}</p>${photoGrid(e,true)}${audioList(e,true)}${e.photos.length?cons(e.photos[0]):''}<p class="muted">Đóng góp: ${esc(e.by)}</p>${btn('ev',e.id)}</div>`).join('')}
+ ${items.map(x=>x.k==='ph'?`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Ảnh góp vào sự kiện · ${esc(x.e.title)} (${evDate(x.e)})</p><img src="${x.p.img}" alt="" style="max-width:240px;border-radius:8px;margin-top:6px"><p>${esc(x.p.cap)}</p>${cons(x.p)}<p class="muted">Ảnh: ${esc(x.p.by)}</p>${btn('ph',x.p.id,x.e.id)}</div>`:`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Ghi âm · ${esc(x.e.title)} (${evDate(x.e)})</p><audio controls src="${x.a.src}"></audio><p class="muted">Ghi âm: ${esc(x.a.by)} · ${fmtDur(x.a.dur)}</p>${btn('au',x.a.id,x.e.id)}</div>`).join('')}
+ ${posts.map(p=>`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">${HTYPE[p.type]} · ${esc(scopeName(p.scope))}</p><h3>${esc(p.title)}</h3><p style="white-space:pre-line">${esc(p.body)}</p><p class="muted">Tác giả: ${esc(p.by)}</p>${btn('po',p.id)}</div>`).join('')}</div>`;
+}
+function histHtml(scope,inClub){
+ histInit();
+ const mod=canModScope(scope);
+ const nWait=S.events.filter(e=>e.scope===scope&&(e.st==='wait'||e.photos.some(p=>p.st==='wait')||e.audios.some(a=>a.st==='wait'))).length+S.posts.filter(p=>p.scope===scope&&p.st==='wait').length;
+ const [t,tb]=tabs('hist'+(inClub?'c':''),[['tl','Dòng thời gian'],['po','Bài viết'],...(mod?[['wait','Chờ duyệt'+(nWait?' · '+nWait:'')]]:[])]);
+ return `${tb}<div class="row" style="margin:12px 0"><button class="btn g" data-hact="newEv" data-id="${scope}">Thêm sự kiện, ảnh</button><button class="btn o" data-hact="newPost" data-id="${scope}">Viết hồi ký, cảm nghĩ</button></div>
+ ${t==='tl'?timelineHtml(scope):t==='po'?postsHtml(scope):pendingHtml([scope])}
+ <p class="muted" style="margin-top:14px">Mọi ảnh đều ghi tên người đóng góp. Ảnh cùng ngày được gộp vào cùng một sự kiện. Nội dung được ${scope==='hoi'?'Ban biên tập của Hội':'quản trị CLB hoặc Ban biên tập của Hội'} duyệt trước khi công khai.</p>`;
 }
 V['lich-su']=()=>{
- const scope=ui.sel.hs||'hoi';const wait=S.stories.filter(s=>s.st==='wait');
- return `<div class="top"><div><h1>Lịch sử Hội và CLB</h1><p>Thành viên qua các thời kỳ đóng góp câu chuyện, sự kiện bằng hình ảnh và bài viết. Bài được duyệt trước khi công khai.</p></div><select id="hs" class="in" aria-label="Chọn lịch sử">${opts([['hoi','Lịch sử Hội'],...S.clubs.map(c=>[c.id,c.name])],scope)}</select></div>
- ${can('mod')&&wait.length?`<h2 class="sec">Chờ duyệt · ${wait.length}</h2><div class="list">${wait.map(s=>`<div class="item" style="border-color:var(--red)"><div class="row sp"><h3>${esc(s.title)} (${s.y})</h3><span class="muted">${esc(s.scope==='hoi'?'Lịch sử Hội':C(s.scope).name)}</span></div><p style="margin:4px 0">${esc(s.body)}</p>${s.img?`<img src="${s.img}" alt="" style="max-width:220px;border-radius:8px">`:''}<p class="muted">Đóng góp: ${esc(s.by)} · ${s.consent?'Đã xác nhận người trong ảnh đồng ý':'Chưa xác nhận đồng ý'}${s.kids?' · Có các bạn nhỏ, đã có phụ huynh đồng ý':''}</p><div class="row"><button class="btn g s" data-act="okStory" data-id="${s.id}">Duyệt đăng</button><button class="btn r s" data-act="noStory" data-id="${s.id}">Từ chối</button></div></div>`).join('')}</div><h2 class="sec">Đã đăng</h2>`:''}
- ${storyList(scope)}`;
+ histInit();const scope=ui.sel.hs||'hoi';
+ return `<div class="top"><div><h1>Hành trình ký ức</h1><p>Lịch sử Hội và các CLB qua từng thời kỳ: sự kiện, hình ảnh, ghi âm kể chuyện và bài viết do chính thành viên đóng góp.</p></div><select id="hs" class="in" aria-label="Chọn lịch sử">${opts([['hoi','Lịch sử Hội'],...S.clubs.map(c=>[c.id,c.name])],scope)}</select></div>
+ <h2 class="sec" style="margin-top:0">${esc(scopeName(scope))}</h2>${histHtml(scope,false)}`;
 };
+function storyList(scope){return histHtml(scope,true)}
+
+/* ----- forms ----- */
+const consentBoxes=`<label class="row full"><input type="checkbox" name="consent" style="width:22px;height:22px"> Những người trong ảnh đã đồng ý cho đăng</label><label class="row full"><input type="checkbox" name="kids" style="width:22px;height:22px"> Ảnh có các bạn nhỏ và phụ huynh đã đồng ý</label>`;
+function hForm(title,k,body,btn,extra){return `<h2 style="margin-bottom:14px">${title}</h2><form class="form" data-hform="${k}" ${extra||''}>${body}<div class="row full"><button class="btn g">${btn}</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`}
+async function readImgs(files){const out=[];for(const f of files){if(f&&f.size){const d=await readImg(f);if(d)out.push(d)}}return out}
+let REC=null;
+function recUi(id){
+ const ok=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+ modal(`<h2 style="margin-bottom:10px">Ghi âm kể chuyện</h2><p class="muted">Tối đa 5 phút mỗi lần. Kể về sự kiện này: ai có mặt, chuyện gì đáng nhớ.</p>
+ ${ok?`<div class="card" style="text-align:center"><p id="rec-t" style="font-size:32px;font-weight:700;margin:6px 0">0:00 / 5:00</p><div class="row" style="justify-content:center"><button type="button" class="btn r" data-hact="recStart" data-id="${id}">● Bắt đầu ghi</button><button type="button" class="btn o" data-hact="recStop" disabled>■ Dừng</button></div><div id="rec-out"></div></div>`:'<p class="note r">Trình duyệt này không ghi âm trực tiếp được. Anh chị chọn file ghi âm có sẵn bên dưới.</p>'}
+ <form class="form" data-hform="aufile" data-id="${id}" style="margin-top:12px"><label class="f full">Hoặc chọn file ghi âm (tối đa 5 phút)<input type="file" name="f" accept="audio/*"></label><div class="row full"><button class="btn o">Gửi file</button><button type="button" class="btn o" data-act="close">Đóng</button></div></form>`);
+}
+const blobToData=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+function addAudio(id,src,dur){const e=S.events.find(x=>x.id===id);if(!e)return;e.audios.push({id:'au'+Date.now(),src,dur,by:myName(),st:canModScope(e.scope)?'ok':'wait'});
+ try{save()}catch(err){toast('Không lưu được: bộ nhớ trên máy đã đầy');return}close();render();toast(canModScope(e.scope)?'Đã thêm ghi âm':'Đã gửi ghi âm, chờ duyệt')}
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-hact]');if(!b)return;const a=b.dataset.hact,id=b.dataset.id;histInit();
+ if(a==='pt'){ui.sel.pt=id;render();return}
+ if(a==='zoom'){const e=S.events.find(x=>x.id===b.dataset.ev),p=e.photos.find(x=>x.id===id);modal(`<img src="${p.img}" alt="${esc(p.cap||e.title)}" style="width:100%;border-radius:10px"><p>${esc(p.cap)}</p><p class="muted">${esc(e.title)} · ${evDate(e)} · Ảnh: ${esc(p.by)}</p><button class="btn o" data-act="close">Đóng</button>`);return}
+ if(a==='newEv'){modal(hForm('Thêm sự kiện, hình ảnh','ev',`<input type="hidden" name="scope" value="${id}"><p class="muted full" style="margin:0">${esc(scopeName(id))}</p><label class="f full">Tên sự kiện<input name="title" required placeholder="Ví dụ: Giải truyền thống lần thứ 5"></label><label class="f">Ngày (nếu biết)<input type="date" name="d" max="${TODAY}"></label><label class="f">Năm<input type="number" name="y" min="1990" max="${YEAR}" value="${YEAR}" required></label><label class="f full">Địa điểm<input name="place" placeholder="Sân golf, thành phố"></label><label class="row full"><input type="checkbox" name="guess" style="width:22px;height:22px"> Địa điểm là dự đoán, chưa chắc chắn</label><label class="f full">Kể lại sự kiện<textarea name="desc" rows="3"></textarea></label><label class="f full">Ảnh (chọn được nhiều ảnh)<input type="file" name="img" accept="image/*" multiple></label><label class="f full">Chú thích ảnh<input name="cap" placeholder="Ai trong ảnh, khoảnh khắc gì"></label>${consentBoxes}<p class="muted full">Nếu đã có sự kiện cùng ngày, ảnh sẽ được gộp vào sự kiện đó. Mỗi ảnh ghi tên bạn là người đóng góp.</p>`,'Gửi'));return}
+ if(a==='addPhoto'){const e=S.events.find(x=>x.id===id);modal(hForm('Góp ảnh · '+esc(e.title),'ph',`<label class="f full">Ảnh (chọn được nhiều ảnh)<input type="file" name="img" accept="image/*" multiple required></label><label class="f full">Chú thích ảnh<input name="cap"></label>${consentBoxes}`,'Gửi ảnh',`data-id="${id}"`));return}
+ if(a==='newPost'){modal(hForm('Viết hồi ký, cảm nghĩ','po',`<input type="hidden" name="scope" value="${id}"><label class="f">Loại bài<select name="type">${opts([['hk','Hồi ký'],['cn','Cảm nghĩ']],'hk')}</select></label><label class="f full">Tiêu đề<input name="title" required></label><label class="f full">Nội dung<textarea name="body" rows="8" required></textarea></label><p class="muted full">Bài được Ban biên tập duyệt trước khi đăng.</p>`,'Gửi duyệt'));return}
+ if(a==='rec'){recUi(id);return}
+ if(a==='recStart'){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st,{audioBitsPerSecond:24000});const ch=[];const t0=Date.now();
+   REC={mr,st,id,t0};mr.ondataavailable=x=>ch.push(x.data);mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC.iv);const dur=(Date.now()-t0)/1000;const blob=new Blob(ch,{type:mr.mimeType||'audio/webm'});const src=await blobToData(blob);REC.src=src;REC.dur=dur;
+    const o=$('#rec-out');if(o)o.innerHTML=`<audio controls src="${src}" style="width:100%;margin-top:10px"></audio><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="btn g" data-hact="recSend">Gửi ghi âm</button><button type="button" class="btn o" data-hact="recStart" data-id="${id}">Ghi lại</button></div>`};
+   mr.start();b.disabled=true;const sb2=$('[data-hact="recStop"]');if(sb2)sb2.disabled=false;
+   REC.iv=setInterval(()=>{const s=(Date.now()-t0)/1000;const el=$('#rec-t');if(el)el.textContent=fmtDur(s)+' / 5:00';if(s>=300&&mr.state==='recording')mr.stop()},250)}
+  catch(err){toast('Không mở được micro. Kiểm tra quyền micro của trình duyệt.')}return}
+ if(a==='recStop'){if(REC&&REC.mr.state==='recording')REC.mr.stop();b.disabled=true;const s=$('[data-hact="recStart"]');if(s)s.disabled=false;return}
+ if(a==='recSend'){if(REC&&REC.src)addAudio(REC.id,REC.src,Math.min(300,REC.dur));return}
+ if(a==='ok'||a==='no'){const k=b.dataset.k;
+  if(k==='ev'){const e=S.events.find(x=>x.id===id);if(a==='ok'){e.st='ok';e.photos.forEach(p=>p.st='ok');e.audios.forEach(x=>x.st='ok')}else S.events=S.events.filter(x=>x.id!==id)}
+  if(k==='ph'||k==='au'){const e=S.events.find(x=>x.id===b.dataset.ev);const arr=k==='ph'?'photos':'audios';if(a==='ok')e[arr].find(x=>x.id===id).st='ok';else e[arr]=e[arr].filter(x=>x.id!==id)}
+  if(k==='po'){if(a==='ok')S.posts.find(x=>x.id===id).st='ok';else S.posts=S.posts.filter(x=>x.id!==id)}
+  save();render();toast(a==='ok'?'Đã duyệt đăng':'Đã từ chối');return}
+});
+document.addEventListener('submit',async ev=>{
+ const f=ev.target.closest('form[data-hform]');if(!f)return;ev.preventDefault();histInit();
+ const k=f.dataset.hform,d=new FormData(f),v=n=>String(d.get(n)??'').trim();
+ const fin=t=>{try{save()}catch(err){toast('Không lưu được: bộ nhớ trên máy đã đầy');return}close();render();toast(t)};
+ if(k==='ev'||k==='ph'){
+  const imgs=await readImgs(d.getAll('img'));if(imgs.length&&!d.get('consent')){toast('Cần xác nhận người trong ảnh đã đồng ý');return}
+  const mk=(e)=>imgs.map((img,i)=>({id:'ph'+Date.now()+i,img,cap:v('cap'),by:myName(),st:canModScope(e.scope)?'ok':'wait',consent:!!d.get('consent'),kids:!!d.get('kids')}));
+  if(k==='ph'){const e=S.events.find(x=>x.id===f.dataset.id);e.photos.push(...mk(e));return fin(canModScope(e.scope)?'Đã thêm ảnh':'Đã gửi ảnh, chờ duyệt')}
+  const scope=v('scope'),dd=v('d'),y=dd?+dd.slice(0,4):+v('y');
+  const same=dd&&S.events.find(x=>x.scope===scope&&x.d===dd);
+  if(same){same.photos.push(...mk(same));if(v('desc')&&!same.desc)same.desc=v('desc');return fin('Đã gộp vào sự kiện cùng ngày: '+same.title)}
+  const e={id:'ev'+Date.now(),scope,y,d:dd,title:v('title'),place:v('place'),guess:!!d.get('guess'),desc:v('desc'),by:myName(),st:canModScope(scope)?'ok':'wait',photos:[],audios:[]};
+  e.photos=mk(e);S.events.push(e);return fin(e.st==='ok'?'Đã thêm sự kiện':'Đã gửi, chờ duyệt')}
+ if(k==='po'){const sc=v('scope');S.posts.push({id:'po'+Date.now(),scope:sc,type:v('type'),title:v('title'),body:v('body'),by:myName(),d:TODAY,st:canModScope(sc)?'ok':'wait'});return fin(canModScope(sc)?'Đã đăng bài':'Đã gửi bài, chờ duyệt')}
+ if(k==='aufile'){const file=d.get('f');if(!file||!file.size){toast('Chọn một file ghi âm');return}
+  const src=await blobToData(file);const dur=await new Promise(r=>{const au=new Audio();au.preload='metadata';au.onloadedmetadata=()=>r(au.duration);au.onerror=()=>r(NaN);au.src=src});
+  if(!isFinite(dur)){toast('Không đọc được file ghi âm này');return}if(dur>305){toast('File dài hơn 5 phút. Vui lòng cắt ngắn lại.');return}
+  if(file.size>6e6){toast('File quá lớn (trên 6 MB)');return}addAudio(f.dataset.id,src,dur)}
+});
 
 V['lien-ket']=()=>{
  if(me().role!=='GF'){const n=S.golfers.filter(g=>g.vnc).length;return `<div class="top"><div><h1>Liên kết mã VNC</h1><p>Golfer tự chọn liên kết mã HNGA với mã VNC trên Golf Passport. Hội chỉ thấy số lượng và phần golfer đồng ý chia sẻ.</p></div></div><div class="grid"><div class="card kpi"><b>${n}</b><span>golfer đã liên kết</span></div><div class="card kpi"><b>${S.golfers.filter(g=>g.consent.hcp).length}</b><span>đồng ý chia sẻ điểm chấp</span></div><div class="card kpi"><b>${S.golfers.filter(g=>g.consent.res).length}</b><span>đồng ý chia sẻ thành tích</span></div></div>${roleNote('Đổi sang vai trò Golfer hội viên để thử liên kết.')}`}
@@ -537,7 +658,7 @@ function migrate(){
  S.msgs=S.msgs||[{id:'n1',sample:true,d:'2027-06-10',from:'p1',fromL:'Nguyễn Tô Ninh · Ban Thường vụ',to:{type:'ban',v:['BCH']},title:'Chuẩn bị họp Ban Chấp hành quý III',body:'Đề nghị các ủy viên gửi báo cáo mảng phụ trách trước ngày 25/6 để Ban Tổng Thư ký tổng hợp.',reads:['p1'],zalo:true},
   {id:'n2',sample:true,d:'2027-06-12',from:'p9',fromL:'Đặng Tất Thành · Ban Tổng Thư ký',to:{type:'clubs',v:'all'},title:'Nhắc gửi báo cáo hoạt động tháng 6',body:'Các CLB gửi báo cáo hoạt động tháng 6 trên app trước ngày 5/7.',reads:[],zalo:true}];
  S.polls=S.polls||[{id:'v1',sample:true,by:'p1',d:'2027-06-11',title:'Thông qua kế hoạch Giải các CLB Hà Nội Mở rộng 2027',desc:'Kế hoạch tổ chức vòng loại tháng 9, vòng chung kết tháng 11.',who:'BCH',votes:{p1:{o:'Đồng ý',n:''},p2:{o:'Đồng ý',n:''},p6:{o:'Ý kiến khác',n:'Đề nghị bổ sung phương án sân dự phòng.'}},open:true,dl:'2027-06-20'}];
- S.res=S.res||[];addNQ();fixDues1205();
+ S.res=S.res||[];addNQ();fixDues1205();histInit();
  S.goals.forEach(g=>{if(g.st===undefined&&g.id==='g7'){g.st='risk';g.why='Mới 6/20 CLB có nhóm golf trẻ, cần vận động thêm.'}if(g.st===undefined&&g.id==='g9'){g.st='slow';g.why='Quý II chưa có hoạt động thiện nguyện.'}if(g.st===undefined)g.st='ok'});
  S.ctasks=S.ctasks||[{id:'ct1',sample:true,by:'p10',d:'2027-06-01',title:'Cập nhật danh sách thành viên CLB lên app',due:'2027-06-30',clubs:'all',done:{k1:{d:'2027-06-05',n:'Đã cập nhật'},k3:{d:'2027-06-08',n:''}}}];
  S.golfers.forEach((g,i)=>{if(!g.ban)g.ban=CLBBAN[i%2]});
@@ -643,7 +764,7 @@ S.clubs.forEach(c=>{if(!c.code)c.code='HNGA-CLB-'+c.id.slice(1).padStart(3,'0')}
 S.golfers.forEach(g=>{if(g.code.startsWith('HN-'))g.code='HNGA-'+g.code.slice(3)});
 const SB_URL='https://vzgjrwphhgfpwnxuljzy.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6Z2pyd3BoaGdmcHdueHVsanp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODI3NjcsImV4cCI6MjExMjY1ODc2N30.aqMX8ddOAnWgUBF05Iaex_snHYJeT-1j0ZASVvlEdBQ';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
-const COLS=['people','clubs','golfers','courses','goals','tasks','directives','meetings','ledger','tours','hTours','reports','stories','offers','claims','bookings','kids','msgs','polls','res','ctasks'];
+const COLS=['events','posts','people','clubs','golfers','courses','goals','tasks','directives','meetings','ledger','tours','hTours','reports','stories','offers','claims','bookings','kids','msgs','polls','res','ctasks'];
 var DEMO=false,members=[],meM=null,booted=false,flushing=false,timer=null;const synced=new Map();
 const isAdmin=()=>!!(meM&&meM.is_admin);
 const VNC_APPS=[['https://app.vncentre.net','Golf Passport','Hồ sơ golfer, hành trình tập luyện, mã QR'],['https://giai.vncentre.net','Giải đấu VN Centre','Lịch giải, kết quả, điểm trực tiếp'],['https://courses.vncentre.net','Sân golf','Thông tin các sân golf'],['https://tapgolf.vncentre.net','Sân tập golf','Sân tập, driving range, phòng golf 3D']];
