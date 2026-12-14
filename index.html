@@ -12,20 +12,20 @@ if(/access_token|error_description|type=magiclink/.test(location.hash))location.
 try{var t=localStorage.getItem('hnga-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var f=localStorage.getItem('hnga-fs');if(f)document.documentElement.style.fontSize=f}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1F164B;--green:#039240;--green-d:#026B2F;--red:#D62619;--bg:#F5F6F2;--card:#fff;--ink:#1B1A2B;--muted:#4F4B66;--line:#E3E5DE;--soft:#EAF7EF;--tint:#E6E3F5}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121019;--card:#1D1A2A;--ink:#EDEBF5;--muted:#B9B4D3;--line:#2E2A40;--soft:#14261C;--tint:#2A2445;--green-d:#5FD18F}}
-:root[data-theme=dark]{--bg:#121019;--card:#1D1A2A;--ink:#EDEBF5;--muted:#B9B4D3;--line:#2E2A40;--soft:#14261C;--tint:#2A2445;--green-d:#5FD18F}
+:root{--navy:#005B2D;--green:#00923D;--green-d:#005B2D;--red:#F2796C;--yel:#F9D25A;--yel-ink:#2A3936;--bg:#F7F8F6;--card:#fff;--ink:#283734;--muted:#545F5C;--line:#E2E6E3;--soft:#EAF4EE;--tint:#E6F0EA}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1613;--card:#18211D;--ink:#ECF1EE;--muted:#B3C0BA;--line:#2A3631;--soft:#132A1D;--tint:#1E2E25;--green-d:#6FD39A}}
+:root[data-theme=dark]{--bg:#0F1613;--card:#18211D;--ink:#ECF1EE;--muted:#B3C0BA;--line:#2A3631;--soft:#132A1D;--tint:#1E2E25;--green-d:#6FD39A}
 *{box-sizing:border-box}html{font-size:17px}
-body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:var(--green-d)}a:hover{text-decoration:underline}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
-.top{background:var(--navy);color:#E6E3F5;font-size:.85rem}
+.top{background:var(--navy);color:#E3F1E8;font-size:.85rem}
 .top .w{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;padding-top:6px;padding-bottom:6px}
-.top a{color:#E6E3F5}
+.top a{color:#E3F1E8}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tb{min-height:38px;min-width:38px;padding:0 10px;border-radius:8px;border:1px solid #5A4F8F;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.tb{min-height:38px;min-width:38px;padding:0 10px;border-radius:8px;border:1px solid #3F8A62;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .tb[aria-pressed=true]{background:#fff;color:var(--navy)}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .w{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
@@ -37,29 +37,29 @@ nav a{color:var(--ink);text-decoration:none;padding:6px 0}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:23px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:700}
 .btn:hover{text-decoration:none;filter:brightness(1.05)}
-.g{background:var(--green);color:#fff}.n{background:var(--navy);color:#fff}.o{border-color:#C9C6DA;color:var(--ink);background:var(--card)}.wht{background:#fff;color:var(--navy)}
+.g{background:var(--yel);color:var(--yel-ink)}.n{background:var(--navy);color:#fff}.o{border-color:#B9CCC1;color:var(--ink);background:var(--card)}.wht{background:#fff;color:var(--navy)}
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;background:url(/logo.png) center/contain no-repeat;opacity:.07}
 .hero .w{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;padding-top:72px;padding-bottom:84px}
-.kick{margin:0 0 10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#7FE0A8}
+.kick{margin:0 0 10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--yel)}
 h1{margin:0;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.1;font-weight:800}
-.lead{margin:18px 0 0;font-size:1.15rem;max-width:620px;color:#E6E3F5}
+.lead{margin:18px 0 0;font-size:1.15rem;max-width:620px;color:#E3F1E8}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .next{flex:1 1 320px;background:var(--card);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.next small{font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.next small{font-weight:700;color:#C0392B;text-transform:uppercase;letter-spacing:.05em}
 .next h2{margin:6px 0 4px;font-size:1.35rem;line-height:1.25;color:var(--ink)}
 .stats{margin-top:-40px;position:relative;z-index:2}
-.stats .box{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(31,22,75,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.stats .box{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(0,60,30,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .stats div div{padding:20px 22px;border-right:1px solid var(--line)}
-.stats b{display:block;font-size:2rem;line-height:1.1;color:var(--green);font-weight:800}.stats span{color:var(--muted);font-size:.9rem}
+.stats b{display:block;font-size:2rem;line-height:1.1;color:var(--green-d);font-weight:800}.stats span{color:var(--muted);font-size:.9rem}
 section.s{padding-top:72px}
 .hd{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
-.hd p{margin:0;color:var(--green-d);font-weight:700}.hd h2{margin:2px 0 0;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2}
+.hd p{margin:0;color:var(--green-d);font-weight:700}.hd h2{margin:2px 0 0;color:var(--green-d);font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0;font-size:1.15rem;line-height:1.3}.card p{margin:0;color:var(--muted)}
 .chip{align-self:flex-start;background:var(--soft);color:var(--green-d);font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:12px}
-.card.dk{background:var(--navy);color:#fff;border-color:var(--navy)}.card.dk p{color:#D9D5EE}.card.dk .chip{background:var(--green);color:#fff}.card.dk a{color:#7FE0A8}
+.card.dk{background:var(--navy);color:#fff;border-color:var(--navy)}.card.dk p{color:#D6EADF}.card.dk .chip{background:var(--yel);color:var(--yel-ink)}.card.dk a{color:var(--yel)}
 .more{margin-top:auto;font-weight:700}
 .note{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
 .band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:72px}
@@ -74,7 +74,7 @@ section.s{padding-top:72px}
 .gold li b{min-width:48px;color:#9A6B00}
 :root[data-theme=dark] .gold li b{color:#F0C75E}
 .search{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.search input{flex:999 1 260px;min-width:0;min-height:50px;padding:0 18px;border-radius:25px;border:1px solid #B9DCC6;font:inherit;background:var(--card);color:var(--ink)}
+.search input{flex:999 1 260px;min-width:0;min-height:50px;padding:0 18px;border-radius:25px;border:1px solid #A9CDB8;font:inherit;background:var(--card);color:var(--ink)}
 .clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;max-height:520px;overflow:auto;padding-right:4px}
 .club{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .club b{display:block;font-size:.95rem;line-height:1.35}.club span{display:block;font-size:.85rem;color:var(--muted)}
@@ -82,11 +82,11 @@ section.s{padding-top:72px}
 .join{background:var(--navy);color:#fff;border-radius:24px;padding:32px 24px;display:flex;flex-wrap:wrap;gap:22px}
 .join>div{flex:1 1 260px}.join .card{color:var(--ink)}
 .demo{background:#FFF4CC;color:#3D2E00;border:1px solid #F0D58A;border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-footer{background:#17103A;color:#D9D5EE;margin-top:72px;font-size:.92rem}
+footer{background:#005B2D;color:#D6EADF;margin-top:72px;font-size:.92rem}
 footer .w{padding-top:48px;padding-bottom:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
-footer a{color:#7FE0A8}footer b{color:#fff}
+footer a{color:var(--yel)}footer b{color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:1300px){.brand span{display:none}}@media(max-width:700px){header{position:static}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;padding-bottom:2px}nav a{white-space:nowrap}.brand span{display:none}.acts .btn{min-height:42px;padding:0 14px}.hero .w{padding-top:44px}}
+@media(max-width:1440px){.brand span{display:none}nav{font-size:.86rem}}@media(max-width:700px){header{position:static}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;padding-bottom:2px}nav a{white-space:nowrap}.brand span{display:none}.acts .btn{min-height:42px;padding:0 14px}.hero .w{padding-top:44px}}
 </style>
 </head>
 <body>
@@ -190,7 +190,7 @@ footer a{color:#7FE0A8}footer b{color:#fff}
 <div class="nk"><h3>Nhiệm kỳ I · 2010–2015</h3><b>06/09/2010 · Thành lập Hội</b><span>55 hội viên đầu tiên, trụ sở sân tập Đảo Sen.</span><b>10/2010 · Giải mừng 1000 năm Thăng Long</b><span>Hơn 1.000 golfer, ghi vào Sách Kỷ lục Việt Nam.</span><b>2011 · Ra đời Hanoi Open</b></div>
 <div class="nk" style="border-color:var(--green)"><h3>Nhiệm kỳ II · 2016–2020</h3><b>2017 · Giải các CLB lần thứ 1</b><span>Times City &amp; Friends vô địch đầu tiên.</span><b>2018 · 4 HCV Đại hội TDTT toàn quốc</b><b>2019–2020 · KB Cầu Giấy hai lần vô địch</b></div>
 <div class="nk" style="border-color:var(--red)"><h3>Nhiệm kỳ III · 2021–2026</h3><b>2022 · CLB thành hội viên chính thức</b><span>Giải CLB mở rộng toàn miền Bắc, lần đầu có bảng nữ.</span><b>01/2024 · "Hội golf của năm"</b><b>11/2026 · Trọn bộ 4 HCV Đại hội lần thứ X</b></div>
-<div class="nk" style="border-color:#8F86C4"><h3>Nhiệm kỳ IV · 2026–2031</h3><b>12/12/2026 · Đại hội Đại biểu lần thứ IV</b><span>Ông Nguyễn Tô Ninh tái đắc cử Chủ tịch.</span><b>Các CLB cùng viết tiếp lịch sử</b><span>Gửi ảnh, bài viết, ghi âm kỷ niệm cho từng dấu mốc.</span></div>
+<div class="nk" style="border-color:var(--yel)"><h3>Nhiệm kỳ IV · 2026–2031</h3><b>12/12/2026 · Đại hội Đại biểu lần thứ IV</b><span>Ông Nguyễn Tô Ninh tái đắc cử Chủ tịch.</span><b>Các CLB cùng viết tiếp lịch sử</b><span>Gửi ảnh, bài viết, ghi âm kỷ niệm cho từng dấu mốc.</span></div>
 </div>
 </div></section>
 
@@ -214,9 +214,9 @@ footer a{color:#7FE0A8}footer b{color:#fff}
 
 <section class="s w" id="hoi-vien">
 <div class="join">
-<div><p class="kick">Tham gia Hội</p><h2 style="margin:0 0 10px;font-size:1.8rem;line-height:1.2">Đưa câu lạc bộ của bạn vào mái nhà chung</h2><p style="margin:0;color:#D9D5EE">Nhận mã HNGA cho CLB và từng golfer, quản lý hội viên trên ứng dụng của Hội.</p></div>
-<div class="card"><h3>Thành viên HNGA</h3><b style="font-size:1.5rem;color:var(--green)">Miễn phí</b><p>Chứng nhận CLB thành viên, nhận thông tin giải đấu.</p><a class="btn o more" href="tel:0965809184">Liên hệ đăng ký</a></div>
-<div class="card"><h3>Hội viên HNGA</h3><b style="font-size:1.5rem;color:var(--green)">10.000.000đ/năm</b><p>Toàn bộ quyền lợi hội viên, giới thiệu CLB trên website, quyền lợi tài trợ.</p><a class="btn g more" href="tel:0965809184">Liên hệ đăng ký</a></div>
+<div><p class="kick">Tham gia Hội</p><h2 style="margin:0 0 10px;font-size:1.8rem;line-height:1.2">Đưa câu lạc bộ của bạn vào mái nhà chung</h2><p style="margin:0;color:#D6EADF">Nhận mã HNGA cho CLB và từng golfer, quản lý hội viên trên ứng dụng của Hội.</p></div>
+<div class="card"><h3>Thành viên HNGA</h3><b style="font-size:1.5rem;color:var(--green-d)">Miễn phí</b><p>Chứng nhận CLB thành viên, nhận thông tin giải đấu.</p><a class="btn o more" href="tel:0965809184">Liên hệ đăng ký</a></div>
+<div class="card"><h3>Hội viên HNGA</h3><b style="font-size:1.5rem;color:var(--green-d)">10.000.000đ/năm</b><p>Toàn bộ quyền lợi hội viên, giới thiệu CLB trên website, quyền lợi tài trợ.</p><a class="btn g more" href="tel:0965809184">Liên hệ đăng ký</a></div>
 </div>
 </section>
 
@@ -224,7 +224,7 @@ footer a{color:#7FE0A8}footer b{color:#fff}
 <div><div class="row" style="align-items:center"><img src="/logo.png" alt="" style="width:46px;height:46px;background:#fff;border-radius:50%"><b>Hội Golf Thành phố Hà Nội</b></div><p>Thành lập ngày 06/09/2010 theo Quyết định số 4329/QĐ-UBND của UBND Thành phố Hà Nội.</p></div>
 <div><b>Liên hệ</b><p>Sân golf Long Biên, Khu Trung đoàn 918, Long Biên, Hà Nội<br><a href="tel:0965809184">0965 809 184</a></p></div>
 <div><b>Truy cập nhanh</b><p><a href="/app/">Trải nghiệm app quản lý Hội</a><br><a href="/app/?dang-nhap">Đăng nhập</a><br><a href="https://hnga.org.vn" rel="noopener">Website cũ hnga.org.vn</a><br><a href="https://www.facebook.com/hnga.org.vn/" rel="noopener">Facebook HNGA</a></p></div>
-</div><div class="w" style="padding-top:0;padding-bottom:24px;display:block;font-size:.8rem;color:#A9A3CF">© 2026 Hội Golf Thành phố Hà Nội (HNGA) · Bản thử nghiệm</div></footer>
+</div><div class="w" style="padding-top:0;padding-bottom:24px;display:block;font-size:.8rem;color:#BFDCCB">© 2026 Hội Golf Thành phố Hà Nội (HNGA) · Bản thử nghiệm</div></footer>
 
 <script>
 var CLUBS=[["CLB HỌ TRẦN MIỀN BẮC", "Trần Ngọc Khiêm", "Trần Quang Dũng"], ["CLB GOLF G&L 9295", "Trần Anh", "Đặng Tiến Thành"], ["CLB GOLF LUẬT SƯ HÀ NỘI", "Nguyễn Hoàng Hải", "Phạm Hồng Sơn"], ["CLB GOLF NỮ HÀ NỘI (QUEEN CLUB)", "Hà Phương", "Nguyễn Anh Thư"], ["CLB GOLF HD LƯƠNG SƠN BẠC", "Đoàn Trung Thuỵ", "Mr. Quang Hưng"], ["CLB GOLF HỌ NGUYỄN THĂNG LONG", "Nguyễn Hồng Tuấn", "Nguyễn Quang Trung"], ["HOA PHƯỢNG FELLOWSHIP GOLF CLUB", "Trương Tuấn Cường", "Nguyễn Duy Hoà"], ["CLB GOLF VIETTIME", "Trương Văn Đạt", "Đào Nguyên Thuận"], ["CLB G81", "Đoàn Trọng Bằng", "Lý Quốc Huy"], ["CLB TRÂU VÀNG", "Vi Tuấn Tùng", "Nguyễn Thị Thu Lành"], ["CLB G86", "Nguyễn Thái Dương", "Mr. Dũng"], ["CLB KHỈ VÀNG", "Nguyễn Văn Tuân", "Chu Nguyễn Bạch Dương"], ["CLB LỢN RỪNG", "Nguyễn Hoàng Nam", "Trần Anh Dũng"], ["CLB G84", "Nguyễn Cao Quý", "Vũ Tiến Mạnh"], ["CLB R77", "Phạm Mạnh Cường", "Trần Quỳnh Hưng"], ["CLB R76", "Nguyễn Đăng Sơn", "Lê Đức Kỳ"], ["CLB Golf 1982", "Nguyễn Văn Dũng", "Mr Trung Dược"], ["CLB ĐINH MÃO", "Nguyễn Văn Quân", "Hà Thị Bạch"], ["CLB HỌ NGUYỄN PHÍA BẮC", "Nguyễn Anh Tuấn", "Nguyễn Ngô Tuấn"], ["CLB GOLF HỌ NGÔ", "Ngô Văn Chỉnh", "Ngô Diệm"], ["CLB HỌ LÊ MIỀN BẮC", "Lê Hồng Phương", "Lê Xuân Tú"], ["CLB GOLF PHẠM GIA", "Phạm Mạnh Cường", "Chưa cập nhật"], ["CLB GOLF ĐẶNG GIA", "Đặng Thế Vinh", "Đặng Tất Thành"], ["CLB VŨ VÕ MIỀN BẮC", "Vũ Hưng Bình", "Vũ Hữu Sự"], ["CLB GOLF HỌ BÙI", "Bùi Quốc Giang", "Bùi Thúy Hằng"], ["CLB GOLF HỌ PHÙNG", "Phùng Trần Minh", "Phùng Văn Phát"], ["CLB GOLF HỌ ĐINH", "Đinh Công Lợi", "Đinh Thị Thúy"], ["CLB GOLF HỌ PHAN MIỀN BẮC", "Phan Anh Tú", "Phan Anh Chuyên"], ["CLB GOLF ĐÀO GIA", "Đào Cư Hà", "Đào Văn Mạnh"], ["CLB GOLF HỌ TRỊNH", "Trịnh Hồng Quang", "Trịnh Thúy Giang"], ["CLB GOLF HỌ LƯƠNG", "Lương Duy Tân", "Lương Minh Thắng"], ["CLB HỌ ĐỖ ĐẬU VIỆT NAM", "Đỗ Đức Tiến", "Đỗ Ngọc Văn"], ["CLB GOLF HỌ TRƯƠNG", "Trương Đức Tài", "Trương Minh Thường"], ["CLB GOLF HỌ CAO", "Cao Thế Trung", "Cao Nguyễn Triều Duy"], ["CLB GOLF HỌ ĐOÀN VIỆT NAM", "Đoàn Văn Thanh", "Đoàn Thanh Quý"], ["CLB GOLF HỌ MAI", "Mai Quốc Hội", "Mai Tuyền"], ["CLB GOLF HỌ DƯƠNG", "Dương Quang Tuấn", "Dương Đức Thành"], ["CLB GOLF HỌ HOÀNG HUỲNH", "Hoàng Quốc Huy", "Hoàng Hồng Hạnh"], ["CLB GOLF HỌ HÀ VN", "Hà Chí Thanh", "Hà Thị Bạch"], ["CLB Golf ĐH Thương Mại", "Trần Quốc Thăng", "Đặng Xuân Hoà"], ["CLB Golf ĐH Kinh Tế Quốc Dân", "Trịnh Thanh Hưng", "Phạm Ngọc Nam"], ["CLB Golf ĐH Xây Dựng Hà Nội", "Phạm Duy Hòa", "Đinh Quang Trung"], ["CLB Golf ĐH Ngoại Thương", "Phạm Văn Tuấn", "Lê Văn Long"], ["CLB Golf Học Viện Tài Chính", "Kiều Văn Cường", "Bà Nguyễn Thị Thanh Huyền"], ["CLB Golf ĐH Giao Thông Vận Tải", "Lương Minh Tuấn", "Trần Ngọc Đồng"], ["CLB Golf Đại học Bách Khoa Hà Nội", "Hoàng Công Thái", "Võ Lê Cường"], ["CLB Golf ĐH Kiến Trúc Hà Nội", "Hà Xuân Nam", "Hoàng Hữu Sơn"], ["CLB Golf Đại Học Hà Nội (HANU)", "Ngô Thành Phương", "Trần Việt Sơn"], ["CLB Golf ĐH Quốc Gia (VNU)", "Ngô Đình Diệm", "Bà Nguyễn Lan Hương"], ["CLB Golf ĐH Dược", "Giang Thanh Bình", "Hoàng Quang Đạt"], ["CLB Golf ĐH Luật", "Lưu Hoàng Hà", "Đoàn Trọng Bằng"], ["CLB GOLF ĐÔNG ANH", "Đặng Thế Nguyện", "Dương Quốc Đạt"], ["ICT GOLF CLUB", "Trần Công Quỳnh Lân", "Nguyễn Vĩnh Trường"], ["LEFTY VIETNAM GOLF CLUB", "Lê Anh Tuấn", "Lê Mạnh Thắng"], ["T74 GOLF CLUB", "Đinh Quang Minh", "Lê Hùng Nam"], ["CÂU LẠC BỘ GOLF LIFE CLUB (GLC)", "Vũ Phạm Nguyên Tùng", "Thế Anh"], ["CLB DOANH NHÂN THANH HÓA - HÀ NỘI", "Ngô Thế Vinh", "Nguyễn Ngọc Tuấn"], ["CLB GOLF KIẾM PHONG KIM (1992 - 1993)", "Phan Minh Phượng", "Nguyễn Nghiêm Hoàng Nam"], ["CLB VŨ VÕ HÀ NỘI", "Vũ Trọng Kiên", "Vũ Anh Tuấn"], ["HA NOI WEST GOLF CLUB", "Đặng Việt Bách", "Hoàng Quốc Việt"], ["CÂU LẠC BỘ GOLF LAND", "Lưu Ngọc Long", "Dương Văn Sỹ"], ["CLB GOLF HỌ TẠ", "Tạ Đình Thắng", "Tạ Thủy"], ["CLB GOLF OCEAN PARK", "Huỳnh Tuấn Phương", "Phạm Thị Minh Trang"], ["CLB GOLF LỘ BÀNG THỔ", "Trần Hoài Anh", "Nguyễn Phú Cương"], ["CLB GOLF RMIT", "Lê Doãn Việt", "Phạm Ngọc Linh"], ["CLB VINGOLF", "Mai Thanh Phương", "Vũ Quý Phương"], ["CLB GOLF TIMES CITY & FRIENDS", "Đoàn Kiều Dũng", "Châu Anh Quyết"], ["CLB Golf Khê Lòi", "Chưa cập nhật", "Chưa cập nhật"], ["CLB Golf Núi Tản", "Bạch Công Tiến", "Phan Minh Hùng"], ["CLB Golf G66", "Đoàn Mạnh Hùng", "Hoàng Mạnh Hưng"], ["CLB GOLF ECOPARK", "Phạm Hùng Việt", "Trần Anh Tuấn"], ["CLB LINH ĐÀM", "Nguyễn Hồng Vinh", "Đỗ Văn Nam"], ["CLB Golf G83", "Lê Thị Thảo", "Nguyễn Văn Cường"], ["CLB Golf G80++", "Nguyễn Thành Lâm", "Nguyễn Tùng Lâm"], ["CLB GOLF HIO", "Trần Xuân Hoàng", "Lưu Xuân Mậu"], ["CLB PHÚC THỌ", "Nguyễn Văn Lân", "Lê Văn Thịnh"], ["CLB GOLF G2K", "Nguyễn Hà Vy", "Nguyễn Thanh Tùng"], ["CLB GOLF KB CẦU GIẤY", "Dương Cao Thanh", "Đàm Quang Tùng"], ["FIRE GOLF CLUB", "Nguyễn Phi Long", "Lê Hồng Chương"], ["S_GOLF CLUB", "Đường Trường Sơn", "Nguyễn Hải Anh"], ["CLB GOLF STARLAKE", "Nguyễn Xuân Hoàng", "Nguyễn Phi Khanh"]];
