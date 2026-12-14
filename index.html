@@ -111,6 +111,9 @@ label.f input,label.f select,label.f textarea,input.in,select.in{font-size:16px;
 .lead .r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center}
 .medal{font-weight:800;color:var(--red)}
 .phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.phg figure{margin:0}.phb{padding:0;border:0;background:none;cursor:zoom-in;width:100%;display:block}.phg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin:0}.phg figcaption{font-size:13px;margin-top:3px;line-height:1.35}
+.nkh{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px;padding:10px 14px;border-radius:12px;background:var(--navy);color:#fff}.nkh b{font-size:18px}.nkh span{opacity:.8}
+.arts ul,ul.arts{margin:6px 0 0;padding-left:20px}.arts li{margin:4px 0}.arts summary{cursor:pointer;font-weight:600;margin-top:8px}.hhero p{font-size:16px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
 .aud{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.aud audio{max-width:100%;height:40px}h2.yr{margin:18px 0 8px;color:var(--green)}
 .tl{border-left:3px solid var(--green);padding-left:16px;display:grid;gap:14px}
 .tl .item{position:relative}.tl .item::before{content:"";position:absolute;left:-25px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
@@ -495,16 +498,97 @@ V['bao-cao-clb']=()=>{
  return h;
 };
 
-/* ===== Lịch sử · Hành trình ký ức (Hội và từng CLB) ===== */
-const HTYPE={hk:'Hồi ký',cn:'Cảm nghĩ'};
+/* ===== Lịch sử · Hành trình ký ức (Hội và từng CLB) — cấu trúc theo web Lãnh sự ===== */
+const HTYPE={hk:'Hồi ký',cn:'Cảm nghĩ',th:'Tổng hợp'};
+const TOPICS=[['to-chuc','Tổ chức Hội'],['giai','Giải đấu'],['tre','Golf trẻ'],['thanh-tich','Thành tích'],['xa-hoi','Trách nhiệm xã hội'],['doi-tac','Đối tác & tài trợ']];
+const topicName=k=>(TOPICS.find(t=>t[0]===k)||[,'Khác'])[1];
 const scopeName=s=>s==='hoi'?'Hội Golf TP Hà Nội':C(s).name;
 const canModScope=s=>can('mod')||(me().role==='CLB'&&me().club===s);
 const evDate=e=>e.d?dmy(e.d):String(e.y);
 const fmtDur=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const SRC={tl:'Bộ tài liệu Đại hội HNGA nhiệm kỳ IV',bc:'Báo cáo tổng kết NK III (Bộ tài liệu Đại hội IV)'};
+const srcHtml=k=>k?esc(SRC[k]||k):'';
+const NKS=[['I','Nhiệm kỳ I','2010–2015','2010-01-01'],['II','Nhiệm kỳ II','2016–2020','2016-01-16'],['III','Nhiệm kỳ III','2021–2026','2021-04-28'],['IV','Nhiệm kỳ IV','2026–2031','2026-12-10']];
+const evKey=e=>e.d||e.sk||(e.y+'-06-30');
+const nkOf=e=>{let r=NKS[0];NKS.forEach(n=>{if(evKey(e)>=n[3])r=n});return r};
+const A=(t,o,u,d)=>({t,o,u,d:d||'',by:'Ban biên tập (bản mẫu)',st:'ok'});
+/* Bản mẫu lịch sử HNGA 2010–2026: tổng hợp từ báo chí và tài liệu Đại hội; điều chưa chắc ghi "chờ Hội xác nhận" */
+const HNGA_HIST_V=2;var HCH=false;
+function hngaHistSeed(){
+ const E=(id,y,d,topic,title,desc,arts,verify,place,src)=>({id:'hx-'+id,scope:'hoi',y,d:d||'',topic,title,place:place||'',guess:false,desc,by:'Ban biên tập (bản mẫu)',st:'ok',src:src||'',verify:!!verify,articles:arts||[],photos:[],audios:[]});
+ return {events:[
+  E('tl',2010,'2010-09-06','to-chuc','Thành lập Hội Golf Thành phố Hà Nội','UBND Thành phố ký Quyết định số 4329/QĐ-UBND ngày 06/09/2010 thành lập Hội; Hội ra mắt và hoạt động từ tháng 10/2010, trụ sở tại tầng 2 sân tập golf Đảo Sen (Long Biên). Ngày đầu có 55 hội viên. Ban lãnh đạo đầu tiên: Chủ tịch là ông Trần Chiến Thắng, Tổng Thư ký là ông Võ Văn Mai; năm 2012 ông Lê Hùng Nam giữ chức Tổng Thư ký.',
+   [A('Hội Golf Thành phố Hà Nội – HNGA (trang chính thức)','hnga.org.vn','https://hnga.org.vn/lich-su-hoi/7-lich-su-hoi'),A('Hội Golf Hà Nội ra mắt BCH nhiệm kỳ mới','Golfplus','https://golfplus.vn/hoi-golf-ha-noi-ra-mat-bch-nhiem-ky-moi.html'),A('Hội Golf Thành phố Hà Nội – Giới thiệu','vNewstoday','https://vnewstoday.com/clb/hoi-golf-thanh-pho-ha-noi/gioi-thieu'),A('15 năm Hội Golf Thành phố Hà Nội: Hành trình xây nền cho golf Thủ đô và Việt Nam','Baygolf','https://tintuc.baygolf.vn/15-nam-hoi-golf-thanh-pho-ha-noi-hanh-trinh-xay-nen-cho-golf-thu-do-va-viet-nam/')],true,'Sân tập golf Đảo Sen, Long Biên'),
+  Object.assign(E('1000',2010,'','giai','Giải golf mừng Đại lễ 1000 năm Thăng Long – Hà Nội','Ngay năm đầu, Hội tổ chức giải mừng Đại lễ với 1.000 golfer thi đấu trên 10 sân, được ghi vào Sách Kỷ lục Việt Nam. Đây là tiền thân của giải Hanoi Open.',
+   [A('15 năm Hội Golf Thành phố Hà Nội: Hành trình xây nền…','Baygolf','https://tintuc.baygolf.vn/15-nam-hoi-golf-thanh-pho-ha-noi-hanh-trinh-xay-nen-cho-golf-thu-do-va-viet-nam/'),A('1,000 golfers to compete in Thang Long–Hanoi anniversary tournament','DTiNews','https://dtinews.dantri.com.vn/print/20100922070723000.htm','2010-09-22'),A('Golf events in the North (giải 1000 năm Thăng Long đông golfer nhất trong một ngày)','DTiNews','https://dtinews.dantri.com.vn/print/20101005092342000.htm','2010-10-05'),A('Over 500 golfers to compete at Hanoi Open 2026 (nguồn gốc giải)','VietNamNet','https://vietnamnet.vn/en/over-500-golfers-to-compete-at-hanoi-open-2026-2503289.html')],false,'10 sân golf trên cả nước'),{sk:'2010-10-05'}),
+  E('nk2',2016,'2016-01-16','to-chuc','Đại hội nhiệm kỳ II (2016–2020)','Đại hội tại sân golf Long Biên bầu Ban Chấp hành 29 người; ông Nguyễn Huy Tưởng là Chủ tịch, ông Lê Hùng Nam là Tổng Thư ký. Sau nhiệm kỳ I, số hội viên tăng từ 55 lên 250; Hội bắt đầu kết nạp CLB làm hội viên tập thể (CLB GFF, CLB Golf Nữ Hà Nội).',
+   [A('Hội Golf Hà Nội ra mắt BCH nhiệm kỳ mới','Golfplus','https://golfplus.vn/hoi-golf-ha-noi-ra-mat-bch-nhiem-ky-moi.html'),A('Hội Golf Thành phố Hà Nội – Giới thiệu (nhiệm kỳ II)','vNewstoday','https://vnewstoday.com/clb/hoi-golf-thanh-pho-ha-noi/gioi-thieu')],true,'Sân golf Long Biên'),
+  E('gt16',2016,'','giai','Hệ thống giải truyền thống nhiệm kỳ II','Ngoài Hanoi Open, Hội tổ chức Swing For The Children Tet, HNGA & PING Friendship Golf Tournament (2016) và chuẩn bị cho giải Vô địch các CLB.',
+   [A('HNGA & PING Friendship Golf Tournament 2016','vNewstoday','https://vnewstoday.com/clb/hoi-golf-thanh-pho-ha-noi/giai-dau/hnga-ping-friendship-golf-tournament/hnga-ping-friendship-golf-tournament-2016')],true),
+  E('clb17',2017,'','giai','Giải Vô địch các CLB Golf Hà Nội Mở rộng lần thứ 1','Giải đồng đội giữa các CLB ra đời năm 2017, tổ chức hằng năm, về sau quy tụ hơn 1.500 golfer, thi đấu Fourballs, Foursomes và Singles Match.',
+   [A('15 năm Hội Golf Thành phố Hà Nội…','Baygolf','https://tintuc.baygolf.vn/15-nam-hoi-golf-thanh-pho-ha-noi-hanh-trinh-xay-nen-cho-golf-thu-do-va-viet-nam/'),A('Hơn 700 golfer tranh tài tại VCK các CLB Hà Nội mở rộng – Herbalife Cup 2025 (giải tổ chức từ 2017)','24HMoney','https://24hmoney.vn/news/hon-700-golfer-tranh-tai-tai-vck-cac-clb-ha-noi-mo-rong-herbalife-cup-2025-c68a2656632.html')]),
+  E('dh18',2018,'','thanh-tich','Golf Hà Nội giành trọn 4 HCV Đại hội Thể thao toàn quốc 2018','Thành tích được báo chí nhắc lại năm 2026, khi Hà Nội lần thứ hai giành trọn bộ 4 HCV.',
+   [A('Golf Hà Nội khẳng định vị thế với cú đúp vô địch đồng đội và 4 HCV tuyệt đối','Báo Văn hoá','https://baovanhoa.vn/golf-ha-noi-khang-dinh-vi-the-voi-cu-dup-vo-dich-dong-doi-va-4-hcv-tuyet-doi.html')],true),
+  E('nk3',2021,'2021-04-28','to-chuc','Đại hội nhiệm kỳ III (2021–2026)','Đại hội tại sân golf Long Biên bầu Ban Chấp hành 19 người. Ông Nguyễn Tô Ninh (Ủy viên BCH khóa II) làm Chủ tịch, ông Đặng Tất Thành (Phó Tổng Thư ký khóa II) làm Phó Chủ tịch kiêm Tổng Thư ký. Cuối nhiệm kỳ II, số người chơi golf ở Thủ đô đã lên gần 10.000.',
+   [A('Ông Nguyễn Tô Ninh, Đặng Tất Thành giữ chức Chủ tịch và TTK Hội Golf Hà Nội khóa III','Golfnet','https://golfnet.vn/ong-nguyen-to-ninh-dang-tat-thanh-giu-chuc-chu-tich-va-ttk-hoi-golf-ha-noi-khoa-iii/','2021-04-28'),A('Hội Golf TP Hà Nội bước vào hành trình mới với diện mạo trẻ trung','Nhân Dân','https://nhandan.vn/hoi-golf-tp-ha-noi-buoc-vao-hanh-trinh-moi-voi-dien-mao-tre-trung-post667512.html'),A('Phát triển phong trào golf Việt Nam (từ 200 lên gần 10.000 golfer)','Vietnam Golf Magazine','https://vietnamgolfmagazine.net/vi/phat-trien-phong-trao-golf-viet-nam','2021-12-11')],false,'Sân golf Long Biên'),
+  E('dl21',2021,'2021-06-18','to-chuc','UBND Thành phố phê duyệt Điều lệ (sửa đổi, bổ sung)','Điều lệ được phê duyệt tại Quyết định số 2662/QĐ-UBND ngày 18/06/2021.',[],false,'','tl'),
+  E('hv22',2022,'','to-chuc','Chuyển sang mô hình hội viên là câu lạc bộ, ra mắt Ban Kỹ thuật','Từ năm 2022, hội viên chính thức của Hội là các CLB golf trên địa bàn. Hội ra mắt Ban Kỹ thuật và mở các khoá Luật Golf R&A Level 1 tại sân Long Biên (2022–2025), có khoá dành riêng cho Chủ tịch, Tổng Thư ký các CLB.',
+   [A('Khoá bồi dưỡng luật golf cho Chủ tịch, Tổng Thư ký các CLB hội viên','Leisure Travel','https://leisure-travel.vn/?p=24669')],false,'Sân golf Long Biên','bc'),
+  E('ldr22',2022,'','giai','Ra đời Giải Vô địch Chủ tịch và Tổng Thư ký các CLB (Leaders Championship)','Giải mở màn mùa giải hằng năm của Hội. Năm 2023, giải diễn ra ngày 9/2 tại Thanh Lanh với gần 140 golfer.',
+   [A('Au Van Son won the HNGA Leader\'s Championship 2023','Vietnam Golf Magazine','https://vietnamgolfmagazine.net/en/local?page=8','2023-02-09')],false,'','bc'),
+  E('ho23',2023,'2023-04-14','giai','Hanoi Open 2023 – Cup le coq sportif','Khoảng 400 golfer khởi tranh tại sân Long Biên; từ năm 2024 giải có thêm bảng chuyên nghiệp phối hợp với VGA Tour.',
+   [A('Khởi tranh Giải golf Hà Nội mở rộng 2023','Nhân Dân','https://nhandan.vn/ocop/khoi-tranh-giai-golf-ha-noi-mo-rong-2023-post747720.html')],false,'Sân golf Long Biên'),
+  E('clb23',2023,'','giai','Giải các CLB lần thứ 6 – BIDV Cup: 80 đội, 1.500 VĐV','Giải đồng đội lớn nhất của golf Thủ đô đạt quy mô 80 CLB.',
+   [A('80 đội tuyển, 1500 VĐV thi đấu giải VĐ các CLB Golf Hà Nội 2023 – BIDV Cup','VJG','https://vjg.com.vn/80-doi-tuyen-1500vdv-thi-dau-giai-vd-cac-clb-golf-ha-noi-2023-bidv-cup'),A('Hơn 80 đội tham dự Giải vô địch các câu lạc bộ Golf Hà Nội mở rộng lần thứ 6','Nhân Dân','https://nhandan.vn/hon-80-doi-tham-du-giai-vo-dich-cac-cau-lac-bo-golf-ha-noi-mo-rong-lan-thu-6-post765495.html')]),
+  E('clb24',2024,'','giai','Giải các CLB lần thứ 7 – BIDV Cup: mừng 70 năm Giải phóng Thủ đô','Giải năm 2024 mang chủ đề quảng bá du lịch Hà Nội, gắn với dịp kỷ niệm 70 năm Ngày Giải phóng Thủ đô.',
+   [A('Hanoi Clubs Open – BIDV Cup 2024: cột mốc đặc biệt kỷ niệm 70 năm giải phóng Thủ đô','Golfnet','https://golfnet.vn/hanoi-clubs-open-bidv-cup-2024-cot-moc-dac-biet-ky-niem-70-nam-giai-phong-thu-do/')]),
+  E('vga24',2024,'','thanh-tich','HNGA được VGA bình chọn là Hội golf tiêu biểu năm 2024','Cùng năm, đội tuyển Hà Nội vô địch giải các Hội golf địa phương.',[],false,'','bc'),
+  E('sg24',2024,'','doi-tac','Hợp tác với Sgolf và chuyển đổi số quản lý','Sgolf trở thành đối tác chiến lược; Hội cùng sân Sky Lake và Sgolf đưa phần mềm quản lý giải đấu, hội viên vào vận hành.',
+   [A('Sgolf trở thành đối tác chiến lược của Hội golf thành phố Hà Nội','VietTimes','https://viettimes.vn/sgolf-tro-thanh-doi-tac-chien-luoc-cua-hoi-golf-thanh-pho-ha-noi-post173970.html'),A('Hội Golf TP Hà Nội tiên phong cùng sân golf Sky Lake và Sgolf trong chuyển đổi số quản lý','VietTimes','https://viettimes.vn/hoi-golf-tp-ha-noi-tien-phong-cung-san-golf-sky-lake-va-sgolf-trong-chuyen-doi-so-quan-ly-post186149.html')]),
+  E('yagi24',2024,'','xa-hoi','Chung tay khắc phục bão Yagi','Phối hợp với Ủy ban MTTQ Việt Nam TP Hà Nội quyên góp ủng hộ đồng bào; cùng với xây nhà bán trú tại Hà Giang và hiến máu nhân đạo thường niên.',[],false,'','bc'),
+  E('15n',2025,'','to-chuc','15 năm thành lập Hội','Báo chí nhìn lại 15 năm Hội đưa phong trào golf Thủ đô từ tự phát sang bài bản.',
+   [A('15 năm Hội Golf Thành phố Hà Nội: Hành trình xây nền cho golf Thủ đô và Việt Nam','Baygolf','https://tintuc.baygolf.vn/15-nam-hoi-golf-thanh-pho-ha-noi-hanh-trinh-xay-nen-cho-golf-thu-do-va-viet-nam/')]),
+  E('jr25',2025,'','tre','Giải Vô địch Golf Trẻ Hà Nội lần thứ 1','Sân chơi riêng cho lứa tuổi thanh thiếu niên (HNGA Junior Open 2025).',
+   [A('HNGA Junior Open 2025 (trang Facebook của Hội)','Facebook HNGA','https://www.facebook.com/hnga.org.vn/')],false,'','bc'),
+  E('xh25',2025,'','xa-hoi','472 triệu đồng cho Quỹ "Trái tim cho em"','Hội duy trì ủng hộ thường niên quỹ mổ tim cho trẻ em có hoàn cảnh khó khăn.',[],false,'','tl'),
+  E('dd25',2025,'','thanh-tich','Thành tích đồng đội 2025','CLB Golf Họ Nguyễn (thành viên HNGA) vô địch giải các CLB golf toàn quốc; đội tuyển Hà Nội đoạt hạng Nhì giải các Hội golf địa phương (Phú Thọ vô địch).',
+   [A('Vietnam National Golf Associations Championship 2025: Phu Tho clinches a historic double','Vinpearl','https://vinpearl.com/en/vietnam-national-golf-associations-championship-2025-phu-tho-golf-association-clinches-a-historic')],false,'','bc'),
+  Object.assign(E('ho26',2026,'','giai','Hanoi Open 2026 và chương trình sưu tầm lịch sử golf Thủ đô','Hơn 500 golfer ở các bảng chuyên nghiệp, nam và nữ nghiệp dư. Hội phát động chương trình "Golf Hà Nội – Hành trình lịch sử và khát vọng" để sưu tầm tư liệu về lịch sử golf Thủ đô.',
+   [A('Over 500 golfers to compete at Hanoi Open 2026','VietNamNet','https://vietnamnet.vn/en/over-500-golfers-to-compete-at-hanoi-open-2026-2503289.html')]),{sk:'2026-04-15'}),
+  Object.assign(E('uc26',2026,'','thanh-tich','Đội tuyển miền Bắc vô địch VGA Union Cup 2026','Đội tuyển có nòng cốt là VĐV Hà Nội.',
+   [A('Đội tuyển miền Bắc vô địch VGA Union Cup 2026','Nhân Dân','https://nhandan.vn/ocop/doi-tuyen-mien-bac-vo-dich-vga-union-cup-2026-post948486.html')],false,'','bc'),{sk:'2026-07-24'}),
+  E('clb26',2026,'2026-10-09','giai','Giải các CLB lần thứ 9 – Herbalife Cup: "Dấu ấn di sản – Khát vọng tương lai"','Giải trở lại sân Long Biên (8–9/10), tri ân những người đặt nền móng cho phong trào, kèm trưng bày "Hành trình golf Thủ đô". CLB Golf Khỉ Vàng vô địch bảng nam, CLB Golf G80++ vô địch bảng nữ.',
+   [A('Giải vô địch các CLB golf Hà Nội Mở rộng 2026 trở lại sân Long Biên','Tiền Phong','https://tienphong.vn/giai-vo-dich-cac-clb-golf-ha-noi-mo-rong-2026-tro-lai-san-long-bien-post1860143.tpo'),A('Giải các CLB Golf Hà Nội mở rộng tìm ra 2 nhà vô địch','Tiền Phong','https://tienphong.vn/giai-cac-clb-golf-ha-noi-mo-rong-tim-ra-2-nha-vo-dich-post1883906.tpo'),A('CLB Golf Khỉ Vàng vô địch bảng nam, CLB Golf G80++ vô địch bảng nữ','24HMoney','https://24hmoney.vn/posts/-c55a2842880.html'),A('Sắp khởi tranh giải golf lớn nhất Hà Nội','An ninh Thủ đô','https://anninhthudo.vn/sap-khoi-tranh-giai-golf-lon-nhat-ha-noi-post659737.antd')],false,'Sân golf Long Biên'),
+  E('dh26',2026,'2026-11-28','thanh-tich','Golf Hà Nội giành trọn bộ 4 HCV Đại hội Thể thao toàn quốc lần thứ X','Lần đầu golf tranh huy chương Đại hội. Nguyễn Tuấn Anh (kỷ lục -10) và Lê Chúc An (lần thứ tư liên tiếp vô địch quốc gia) giành HCV cá nhân; Hà Nội thắng TP HCM ở cả hai trận chung kết đồng đội nam, nữ.',
+   [A('Đoàn Hà Nội giành trọn bộ 4 HCV môn golf Đại hội Thể thao toàn quốc 2026','An ninh Thủ đô','https://anninhthudo.vn/doan-ha-noi-gianh-tron-bo-4-hcv-mon-golf-dai-hoi-the-thao-toan-quoc-2026-post677343.antd'),A('Kỳ tích Lê Chúc An: Giành HCV Đại hội, nối dài kỷ lục 4 lần Vô địch Quốc gia','Tiền Phong','https://tienphong.vn/ky-tich-le-chuc-an-gianh-hcv-dai-hoi-noi-dai-ky-luc-4-lan-vo-dich-quoc-gia-post1897749.tpo'),A('Nguyễn Tuấn Anh, Lê Chúc An đoạt cú đúp HCV cho đoàn Hà Nội','An ninh Thủ đô','https://anninhthudo.vn/nguyen-tuan-anh-le-chuc-an-doat-cu-dup-hcv-cho-doan-ha-noi-tai-dai-hoi-the-thao-toan-quoc-post677137.antd'),A('Golf Hà Nội khẳng định vị thế với cú đúp vô địch đồng đội và 4 HCV tuyệt đối','Báo Văn hoá','https://baovanhoa.vn/golf-ha-noi-khang-dinh-vi-the-voi-cu-dup-vo-dich-dong-doi-va-4-hcv-tuyet-doi.html')],false,'Vinpearl Golf Léman'),
+  E('nk4',2026,'2026-12-12','to-chuc','Đại hội Đại biểu lần thứ IV (2026–2031)','Phiên 1 ngày 10/12 tại Khách sạn Vàng (Giảng Võ), phiên 2 ngày 12/12 tại sân golf Long Biên. Ông Nguyễn Tô Ninh tái đắc cử Chủ tịch với 100% tán thành; ông Đặng Tất Thành là Tổng Thư ký; ba Phó Chủ tịch là các ông Đặng Xuân Hưởng, Lê Mạnh Thắng, Đoàn Kiều Dũng. Ban Chấp hành 15 người, Ban Kiểm tra 2 người. Cuối nhiệm kỳ III, mạng lưới có 161 CLB (81 CLB thành viên chính thức).',
+   [A('Ông Nguyễn Tô Ninh tái đắc cử Chủ tịch Hội Golf Hà Nội','Tiền Phong','https://tienphong.vn/ong-nguyen-to-ninh-tai-dac-cu-chu-tich-hoi-golf-ha-noi-post1902594.tpo','2026-12-13'),A('Ông Nguyễn Tô Ninh tái đắc cử Chủ tịch Hội Golf thành phố Hà Nội','Vietnam.vn','https://www.vietnam.vn/ong-nguyen-to-ninh-tai-dac-cu-chu-tich-hoi-golf-thanh-pho-ha-noi')],false,'Sân golf Long Biên','tl')
+ ],
+ figures:[
+  {id:'fg-tct',scope:'hoi',name:'Ông Trần Chiến Thắng',role:'Chủ tịch Hội nhiệm kỳ I',period:'2010–2015',bio:'Chủ tịch đầu tiên của Hội; khi đó là Thứ trưởng Bộ Văn hoá, Thể thao và Du lịch. Thông tin cần Hội xác nhận.',arts:[A('Hội Golf Thành phố Hà Nội – Giới thiệu','vNewstoday','https://vnewstoday.com/clb/hoi-golf-thanh-pho-ha-noi/gioi-thieu')],verify:true},
+  {id:'fg-nht',scope:'hoi',name:'Ông Nguyễn Huy Tưởng',role:'Chủ tịch Hội nhiệm kỳ II',period:'2016–2020',bio:'Chủ tịch Hội nhiệm kỳ II; năm 2015 được bầu làm Phó Chủ tịch Hiệp hội Golf Việt Nam khóa III.',arts:[A('Hội Golf Hà Nội ra mắt BCH nhiệm kỳ mới','Golfplus','https://golfplus.vn/hoi-golf-ha-noi-ra-mat-bch-nhiem-ky-moi.html'),A('Kết quả Đại hội đại biểu toàn quốc Hiệp hội Golf Việt Nam khóa 3','Alegolf','https://alegolf.com/vi/ket-qua-dai-hoi-dai-bieu-toan-quoc-hiep-hoi-golf-viet-nam-khoa-3/')]},
+  {id:'fg-ntn',scope:'hoi',name:'Ông Nguyễn Tô Ninh',role:'Chủ tịch Hội nhiệm kỳ III và IV',period:'2021–nay',bio:'Ủy viên BCH khóa II, được bầu Chủ tịch năm 2021 và tái đắc cử năm 2026 với 100% tán thành; Phó Chủ tịch Hiệp hội Golf Việt Nam.',arts:[A('Chủ tịch Nguyễn Tô Ninh: "Người thuyền trưởng" của HNGA','Vietnam Golf Magazine','https://vietnamgolfmagazine.net/vi/chu-tich-nguyen-to-ninh-nguoi-thuyen-truong-cua-hnga','2024-03-19'),A('Ông Nguyễn Tô Ninh tái đắc cử Chủ tịch Hội Golf Hà Nội','Tiền Phong','https://tienphong.vn/ong-nguyen-to-ninh-tai-dac-cu-chu-tich-hoi-golf-ha-noi-post1902594.tpo')]},
+  {id:'fg-tk',scope:'hoi',name:'Các Tổng Thư ký qua các nhiệm kỳ',role:'Ông Võ Văn Mai · Ông Lê Hùng Nam · Ông Đặng Tất Thành',period:'2010–nay',bio:'Ông Võ Văn Mai (từ 2010), ông Lê Hùng Nam (từ 2012, tiếp tục ở nhiệm kỳ II), ông Đặng Tất Thành (Phó Tổng Thư ký khóa II; Phó Chủ tịch kiêm Tổng Thư ký khóa III; Tổng Thư ký khóa IV).',arts:[A('Ông Nguyễn Tô Ninh, Đặng Tất Thành giữ chức Chủ tịch và TTK Hội Golf Hà Nội khóa III','Golfnet','https://golfnet.vn/ong-nguyen-to-ninh-dang-tat-thanh-giu-chuc-chu-tich-va-ttk-hoi-golf-ha-noi-khoa-iii/')],verify:true},
+  {id:'fg-nam',scope:'hoi',name:'VĐV Nguyễn Anh Minh',role:'Vận động viên Hà Nội',period:'',bio:'Huy chương SEA Games (tài liệu Đại hội ghi Bạc, báo Tiền Phong ghi Đồng: chờ Hội xác nhận); từng xếp hạng 46 Bảng xếp hạng Golf Nghiệp dư Thế giới; vô địch Taiwan Amateur 2024.',arts:[A('Golf tag – Nguyen Anh Minh wins 31st Taiwan Amateur','VietNamNet','https://m.vietnamnet.vn/en/golf-tag7788066773544971317.html')],verify:true},
+  {id:'fg-lca',scope:'hoi',name:'VĐV Lê Chúc An',role:'Vận động viên Hà Nội',period:'',bio:'Bốn lần liên tiếp vô địch quốc gia nội dung nữ; HCV cá nhân nữ Đại hội Thể thao toàn quốc lần thứ X (2026).',arts:[A('Kỳ tích Lê Chúc An: Giành HCV Đại hội, nối dài kỷ lục 4 lần Vô địch Quốc gia','Tiền Phong','https://tienphong.vn/ky-tich-le-chuc-an-gianh-hcv-dai-hoi-noi-dai-ky-luc-4-lan-vo-dich-quoc-gia-post1897749.tpo')]},
+  {id:'fg-nta',scope:'hoi',name:'VĐV Nguyễn Tuấn Anh',role:'Vận động viên Hà Nội',period:'',bio:'Vô địch quốc gia nội dung nam 2026 với kỷ lục -10; HCV cá nhân nam và đồng đội nam Đại hội Thể thao toàn quốc lần thứ X.',arts:[A('Nguyễn Tuấn Anh, Lê Chúc An đoạt cú đúp HCV cho đoàn Hà Nội','An ninh Thủ đô','https://anninhthudo.vn/nguyen-tuan-anh-le-chuc-an-doat-cu-dup-hcv-cho-doan-ha-noi-tai-dai-hoi-the-thao-toan-quoc-post677137.antd')]}
+ ].map(f=>({...f,st:'ok',by:'Ban biên tập (bản mẫu)'})),
+ posts:[{id:'po-nk3',scope:'hoi',ev:'hx-nk4',type:'th',title:'Nhìn lại nhiệm kỳ III (2021–2026)',d:'2026-12-12',st:'ok',by:'Ban biên tập (bản mẫu)',src:'bc',
+  body:'Nhiệm kỳ III là giai đoạn Hội thay đổi cách tổ chức: hội viên chính thức là các CLB, có Ban Kỹ thuật và đội ngũ trọng tài, có bộ nhận diện mới.\n\nHệ thống giải được chuẩn hoá: Hanoi Open có bảng chuyên nghiệp từ 2024, Giải Vô địch các CLB trở thành ngày hội lớn nhất của golf Thủ đô, Leaders Championship ra đời năm 2022 và giải golf trẻ Hà Nội lần đầu năm 2025.\n\nVề thành tích, Hội được VGA bình chọn là Hội golf tiêu biểu năm 2024; VĐV Hà Nội giành phần lớn huy chương tại các giải quốc gia trẻ và trọn bộ 4 HCV golf Đại hội Thể thao toàn quốc 2026. Về cộng đồng, Hội đều đặn ủng hộ Quỹ "Trái tim cho em", chung tay khắc phục bão Yagi, xây nhà bán trú tại Hà Giang và hiến máu nhân đạo.\n\nBài tổng hợp từ Báo cáo tổng kết nhiệm kỳ III trình Đại hội IV.'}]
+ };
+}
 function histInit(){
- if(!S.events){S.events=(S.stories||[]).map(s=>({id:'ev-'+s.id,scope:s.scope,y:s.y,d:'',title:s.title,place:'',guess:false,desc:s.body,by:s.by,st:s.st,photos:s.img?[{id:'ph-'+s.id,img:s.img,cap:'',by:s.by,st:'ok',consent:!!s.consent,kids:!!s.kids}]:[],audios:[]}));
-  const nk4=S.events.find(e=>e.title==='Đại hội Nhiệm kỳ IV');if(nk4){nk4.d='2026-12-12';nk4.place='Hà Nội';nk4.title='Đại hội Đại biểu lần thứ IV, nhiệm kỳ 2026–2031'}}
- if(!S.posts)S.posts=[];
+ if(!S.events){S.events=(S.stories||[]).filter(s=>s.scope!=='hoi').map(s=>({id:'ev-'+s.id,scope:s.scope,y:s.y,d:'',topic:'',title:s.title,place:'',guess:false,desc:s.body,by:s.by,st:s.st,articles:[],photos:s.img?[{id:'ph-'+s.id,img:s.img,cap:'',by:s.by,st:'ok',consent:!!s.consent,kids:!!s.kids}]:[],audios:[]}))}
+ if(!S.posts)S.posts=[];if(!S.figures)S.figures=[];
+ S.events.forEach(e=>{if(!e.articles)e.articles=[]});
+ if((S.histV||0)<HNGA_HIST_V&&!S.events.some(e=>e.id==='hx-1000')){HCH=true;const h=hngaHistSeed();
+  const keep={};S.events.filter(e=>e.id.startsWith('hx-')).forEach(e=>keep[e.id]=e);
+  S.events=S.events.filter(e=>!e.id.startsWith('hx-')&&!(e.scope==='hoi'&&['ev-nk3','ev-nk4','ev-s1','ev-s2'].includes(e.id)));
+  h.events.forEach(e=>{const o=keep[e.id];if(o){e.photos=o.photos||[];e.audios=o.audios||[];(o.articles||[]).filter(a=>a.by!=='Ban biên tập (bản mẫu)').forEach(a=>e.articles.push(a))}S.events.push(e)});
+  S.figures=S.figures.filter(f=>!f.id.startsWith('fg-')||!h.figures.some(x=>x.id===f.id));h.figures.forEach(f=>S.figures.push(f));
+  S.posts=S.posts.filter(p=>p.id!=='po-m1'&&p.id!=='po-nk3');h.posts.forEach(p=>S.posts.push(p));
+  S.histV=HNGA_HIST_V;return true}
+ return false;
 }
 function photoGrid(e,showWait){
  const ph=e.photos.filter(p=>showWait||p.st==='ok');if(!ph.length)return '';
@@ -514,55 +598,87 @@ function audioList(e,showWait){
  const au=e.audios.filter(a=>showWait||a.st==='ok');if(!au.length)return '';
  return au.map(a=>`<div class="aud"><audio controls preload="none" src="${a.src}"></audio><span class="muted">Ghi âm: ${esc(a.by)} · ${fmtDur(a.dur)}</span>${a.st==='wait'?' <span class="tag r">chờ duyệt</span>':''}</div>`).join('');
 }
+const artLink=x=>`<li>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)} <span class="muted">· ${esc(x.o||'')}${x.d?' · '+dmy(x.d):''}${x.by&&x.by!=='Ban biên tập (bản mẫu)'?' · gửi: '+esc(x.by):''}</span>${x.st==='wait'?' <span class="tag r">chờ duyệt</span>':''}</li>`;
 function eventCard(e){
- const nWait=e.photos.filter(p=>p.st==='wait').length+e.audios.filter(a=>a.st==='wait').length;
- return `<div class="item ev"><div class="row sp"><span class="tag n">${evDate(e)}</span>${nWait&&canModScope(e.scope)?`<span class="tag r">${nWait} mục chờ duyệt</span>`:''}</div>
+ const arts=e.articles.filter(x=>x.st==='ok'),posts=S.posts.filter(p=>p.ev===e.id&&p.st==='ok');
+ const nWait=e.photos.filter(p=>p.st==='wait').length+e.audios.filter(a=>a.st==='wait').length+e.articles.filter(x=>x.st==='wait').length;
+ const nPh=e.photos.filter(p=>p.st==='ok').length,nAu=e.audios.filter(a=>a.st==='ok').length;
+ return `<div class="item ev"><div class="row sp"><span><span class="tag n">${evDate(e)}</span>${e.topic?` <span class="tag">${topicName(e.topic)}</span>`:''}${e.verify?' <span class="tag r">chờ Hội xác nhận</span>':''}</span>${nWait&&canModScope(e.scope)?`<span class="tag r">${nWait} mục chờ duyệt</span>`:''}</div>
  <h3 style="margin-top:6px">${esc(e.title)}</h3>
  ${e.place?`<p class="muted" style="margin:2px 0">📍 ${esc(e.place)}${e.guess?' <span class="tag">dự đoán</span>':''}</p>`:''}
  ${e.desc?`<p style="margin:6px 0">${esc(e.desc)}</p>`:''}
  ${photoGrid(e,false)}${audioList(e,false)}
- <p class="muted" style="margin:8px 0 0">Người tạo sự kiện: ${esc(e.by)} · ${e.photos.filter(p=>p.st==='ok').length} ảnh · ${e.audios.filter(a=>a.st==='ok').length} ghi âm</p>
- <div class="row" style="margin-top:8px"><button class="btn o s" data-hact="addPhoto" data-id="${e.id}">Góp ảnh</button><button class="btn o s" data-hact="rec" data-id="${e.id}">Ghi âm kể chuyện</button></div></div>`;
+ <p class="muted" style="margin:8px 0 0">Trong dấu mốc này: ${arts.length+posts.length} bài viết, tư liệu · ${nPh} ảnh · ${nAu} ghi âm${e.src?' · Nguồn: '+srcHtml(e.src):''}</p>
+ ${arts.length||posts.length?`<details class="arts"${arts.length+posts.length<=2?' open':''}><summary>Bài viết, tư liệu (${arts.length+posts.length})</summary><ul>${posts.map(p=>`<li><b>${esc(p.title)}</b> <span class="muted">· ${HTYPE[p.type]||'Bài viết'} · ${esc(p.by)}</span></li>`).join('')}${arts.map(artLink).join('')}</ul></details>`:''}
+ <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn o s" data-hact="addArt" data-id="${e.id}">Thêm bài viết, tư liệu</button><button class="btn o s" data-hact="addPhoto" data-id="${e.id}">Góp ảnh</button><button class="btn o s" data-hact="rec" data-id="${e.id}">Ghi âm kể chuyện</button></div></div>`;
 }
-function timelineHtml(scope){
- const list=S.events.filter(e=>e.scope===scope&&e.st==='ok').sort((a,b)=>(a.d||a.y+'-00')<(b.d||b.y+'-00')?-1:1);
- let h='',yr=null;
- list.forEach(e=>{if(e.y!==yr){if(yr!==null)h+='</div>';yr=e.y;h+=`<h2 class="sec yr">${yr}</h2><div class="tl">`}h+=eventCard(e)});
- if(yr!==null)h+='</div>';
- return h||'<p class="empty">Chưa có sự kiện nào. Hãy là người đầu tiên đóng góp.</p>';
+const okEvents=(scope,topic)=>S.events.filter(e=>e.scope===scope&&e.st==='ok'&&(!topic||e.topic===topic)).sort((a,b)=>evKey(a)<evKey(b)?-1:1);
+function timelineHtml(scope,topic){
+ const list=okEvents(scope,topic);if(!list.length)return '<p class="empty">Chưa có dấu mốc nào. Hãy là người đầu tiên đóng góp.</p>';
+ let h='',nk=null,yr=null;
+ list.forEach(e=>{
+  if(scope==='hoi'){const n=nkOf(e);if(n!==nk){if(yr!==null)h+='</div>';nk=n;yr=null;h+=`<div class="nkh"><b>${n[1]}</b><span>${n[2]}</span></div>`}}
+  if(e.y!==yr){if(yr!==null)h+='</div>';yr=e.y;h+=`<h2 class="sec yr">${yr}</h2><div class="tl">`}h+=eventCard(e)});
+ return h+'</div>';
+}
+function homeHtml(scope){
+ const evs=okEvents(scope),figs=S.figures.filter(f=>f.scope===scope&&f.st==='ok'),posts=S.posts.filter(p=>p.scope===scope&&p.st==='ok');
+ const nPh=evs.reduce((n,e)=>n+e.photos.filter(p=>p.st==='ok').length,0);
+ const yrs=evs.map(e=>e.y);const span=yrs.length?Math.min(...yrs)+'–'+Math.max(...yrs):'—';
+ const intro=scope==='hoi'?`<p>Hội Golf Thành phố Hà Nội (HNGA) được thành lập ngày 06/09/2010 theo Quyết định 4329/QĐ-UBND, qua bốn nhiệm kỳ, nay là hội golf địa phương có phong trào lớn nhất cả nước: 161 CLB đăng ký trong nhiệm kỳ III, 81 CLB thành viên chính thức, khoảng 52.000 golfer chơi tại Hà Nội. Trang này lưu lại chặng đường ấy qua sự kiện, nhân vật, hình ảnh và lời kể của chính hội viên.</p>`
+  :`<p>${esc(C(scope).name)} · Chủ tịch / đại diện: ${esc(C(scope).pres||'chưa cập nhật')} · TTK / đầu mối: ${esc(C(scope).ttk||'chưa cập nhật')}${C(scope).paid?' · đã nộp hội phí '+esc(C(scope).pd):''}.</p><p class="muted">CLB xây trang lịch sử theo đúng mẫu của Hội: thêm năm thành lập, các mốc giải đấu, nhân vật gắn bó và ảnh kỷ niệm.</p>`;
+ const featured=evs.slice().reverse().slice(0,3);
+ const gaps=scope==='hoi'?['Xác nhận Chủ tịch, Tổng Thư ký nhiệm kỳ I và năm ông Nguyễn Huy Tưởng nhận chức Chủ tịch','Ngày Đại hội nhiệm kỳ I (2010) và danh sách Ban Chấp hành các khóa I, II','Ảnh các kỳ Đại hội và các giải truyền thống từ 2010','Kết quả Hanoi Open và Giải Vô địch các CLB qua từng năm (lần 1–8)','Màu huy chương SEA Games của VĐV Nguyễn Anh Minh']
+  :['Năm thành lập CLB','Ban điều hành qua các thời kỳ','Giải truyền thống của CLB','Ảnh kỷ niệm và câu chuyện của thành viên'];
+ return `<div class="hhero">${intro}</div>
+ <div class="grid" style="margin:12px 0"><div class="kpi"><b>${evs.length}</b><span>dấu mốc · ${span}</span></div><div class="kpi"><b>${figs.length}</b><span>nhân vật</span></div><div class="kpi"><b>${nPh}</b><span>ảnh</span></div><div class="kpi"><b>${posts.length+evs.reduce((n,e)=>n+e.articles.filter(x=>x.st==='ok').length,0)}</b><span>bài viết, tư liệu</span></div></div>
+ ${featured.length?`<h2 class="sec">Mốc gần đây</h2><div class="list">${featured.map(e=>`<div class="item"><span class="tag n">${evDate(e)}</span> <b>${esc(e.title)}</b></div>`).join('')}</div>`:''}
+ <h2 class="sec">Theo chủ đề</h2><div class="row" style="flex-wrap:wrap">${TOPICS.map(([k,n])=>{const c=okEvents(scope,k).length;return `<button class="btn o s" data-hact="topic" data-id="${k}">${n} · ${c}</button>`}).join('')}</div>
+ <h2 class="sec">Đang cần bổ sung</h2><div class="item"><ul style="margin:0;padding-left:20px">${gaps.map(g=>`<li>${g}</li>`).join('')}</ul><p class="muted" style="margin:8px 0 0">Ai có tư liệu: mở dấu mốc liên quan và bấm "Thêm bài viết, tư liệu" hoặc "Góp ảnh"; mốc chưa có thì bấm "Thêm dấu mốc".</p></div>
+ ${scope==='hoi'?'<p class="note" style="margin-top:12px">Bản mẫu: nội dung tổng hợp từ báo chí và Bộ tài liệu Đại hội IV, mỗi dấu mốc kèm đường link bài gốc. Mục có nhãn "chờ Hội xác nhận" là thông tin mới có từ một nguồn hoặc các nguồn chưa khớp nhau.</p>':''}`;
+}
+function topicHtml(scope){
+ const t=ui.sel.topic||TOPICS[0][0];
+ return `<div class="row" style="flex-wrap:wrap;margin-bottom:12px">${TOPICS.map(([k,n])=>`<button class="btn ${t===k?'g':'o'} s" data-hact="topic" data-id="${k}">${n}</button>`).join('')}</div>${timelineHtml(scope,t)}`;
+}
+function figuresHtml(scope){
+ const list=S.figures.filter(f=>f.scope===scope&&f.st==='ok');
+ return `<div class="row" style="margin-bottom:12px"><button class="btn o" data-hact="newFig" data-id="${scope}">Thêm nhân vật</button></div>
+ <div class="grid2">${list.map(f=>`<div class="item"><div class="row" style="align-items:flex-start;gap:12px">${f.img?`<img src="${f.img}" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none">`:`<div class="avatar" aria-hidden="true">${esc(f.name.replace(/^(Ông|Bà|VĐV)\s+/,'').split(' ').pop().slice(0,1))}</div>`}<div><h3 style="margin:0">${esc(f.name)}</h3><p class="muted" style="margin:2px 0">${esc(f.role)}${f.period?' · '+esc(f.period):''}</p></div></div>${f.verify?'<span class="tag r">chờ Hội xác nhận</span>':''}<p style="margin:8px 0">${esc(f.bio)}</p>${(f.arts||[]).length?`<ul class="arts" style="margin:0 0 6px">${f.arts.map(artLink).join('')}</ul>`:''}<p class="muted" style="margin:0">${f.src?'Nguồn: '+esc(f.src)+' · ':''}Người đăng: ${esc(f.by)}</p></div>`).join('')||'<p class="empty">Chưa có nhân vật nào.</p>'}</div>`;
 }
 function postsHtml(scope){
  const f=ui.sel.pt||'all';
  const list=S.posts.filter(p=>p.scope===scope&&p.st==='ok'&&(f==='all'||p.type===f)).sort((a,b)=>a.d<b.d?1:-1);
- return `<div class="row" style="margin-bottom:12px">${[['all','Tất cả'],['hk','Hồi ký'],['cn','Cảm nghĩ']].map(([k,n])=>`<button class="btn ${f===k?'g':'o'} s" data-hact="pt" data-id="${k}">${n}</button>`).join('')}</div>
- <div class="list">${list.map(p=>`<article class="item"><div class="row sp"><span class="tag n">${HTYPE[p.type]}</span><span class="muted">${dmy(p.d)}</span></div><h3 style="margin-top:6px">${esc(p.title)}</h3>${p.body.length>420?`<p style="margin:6px 0;white-space:pre-line">${esc(p.body.slice(0,420))}…</p><details><summary>Đọc tiếp</summary><p style="white-space:pre-line">${esc(p.body.slice(420))}</p></details>`:`<p style="margin:6px 0;white-space:pre-line">${esc(p.body)}</p>`}<p class="muted" style="margin:6px 0 0">Tác giả: ${esc(p.by)}</p></article>`).join('')||'<p class="empty">Chưa có bài viết nào.</p>'}</div>`;
+ return `<div class="row" style="margin-bottom:12px">${[['all','Tất cả'],['hk','Hồi ký'],['cn','Cảm nghĩ'],['th','Tổng hợp']].map(([k,n])=>`<button class="btn ${f===k?'g':'o'} s" data-hact="pt" data-id="${k}">${n}</button>`).join('')}</div>
+ <div class="list">${list.map(p=>`<article class="item"><div class="row sp"><span class="tag n">${HTYPE[p.type]||'Bài viết'}</span><span class="muted">${dmy(p.d)}</span></div><h3 style="margin-top:6px">${esc(p.title)}</h3>${p.body.length>420?`<p style="margin:6px 0;white-space:pre-line">${esc(p.body.slice(0,420))}…</p><details><summary>Đọc tiếp</summary><p style="white-space:pre-line">${esc(p.body.slice(420))}</p></details>`:`<p style="margin:6px 0;white-space:pre-line">${esc(p.body)}</p>`}<p class="muted" style="margin:6px 0 0">Tác giả: ${esc(p.by)}${p.src?' · Nguồn: '+srcHtml(p.src):''}${p.ev&&S.events.find(e=>e.id===p.ev)?' · Dấu mốc: '+esc(S.events.find(e=>e.id===p.ev).title):''}</p></article>`).join('')||'<p class="empty">Chưa có bài viết nào.</p>'}</div>`;
 }
 function pendingHtml(scopes){
  const inS=x=>scopes.includes(x.scope);
  const evs=S.events.filter(e=>inS(e)&&e.st==='wait');
  const items=[];
- S.events.filter(e=>inS(e)&&e.st==='ok').forEach(e=>{e.photos.filter(p=>p.st==='wait').forEach(p=>items.push({k:'ph',e,p}));e.audios.filter(a=>a.st==='wait').forEach(a=>items.push({k:'au',e,a}))});
- const posts=S.posts.filter(p=>inS(p)&&p.st==='wait');
- if(!evs.length&&!items.length&&!posts.length)return '<p class="empty">Không có gì chờ duyệt.</p>';
+ S.events.filter(e=>inS(e)&&e.st==='ok').forEach(e=>{e.articles.filter(x=>x.st==='wait').forEach(x=>items.push({k:'ar',e,x}));e.photos.filter(p=>p.st==='wait').forEach(p=>items.push({k:'ph',e,p}));e.audios.filter(a=>a.st==='wait').forEach(a=>items.push({k:'au',e,a}))});
+ const posts=S.posts.filter(p=>inS(p)&&p.st==='wait'),figs=S.figures.filter(f=>inS(f)&&f.st==='wait');
+ if(!evs.length&&!items.length&&!posts.length&&!figs.length)return '<p class="empty">Không có gì chờ duyệt.</p>';
  const btn=(k,id,ev)=>`<div class="row"><button class="btn g s" data-hact="ok" data-k="${k}" data-id="${id}" data-ev="${ev||''}">Duyệt đăng</button><button class="btn r s" data-hact="no" data-k="${k}" data-id="${id}" data-ev="${ev||''}">Từ chối</button></div>`;
  const cons=p=>`<p class="muted">${p.consent?'Đã xác nhận người trong ảnh đồng ý':'Chưa xác nhận đồng ý'}${p.kids?' · Có các bạn nhỏ, phụ huynh đã đồng ý':''}</p>`;
  return `<div class="list">
- ${evs.map(e=>`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Sự kiện mới · ${esc(scopeName(e.scope))}</p><h3>${esc(e.title)} · ${evDate(e)}</h3>${e.place?`<p class="muted">📍 ${esc(e.place)}${e.guess?' (dự đoán)':''}</p>`:''}<p>${esc(e.desc)}</p>${photoGrid(e,true)}${audioList(e,true)}${e.photos.length?cons(e.photos[0]):''}<p class="muted">Đóng góp: ${esc(e.by)}</p>${btn('ev',e.id)}</div>`).join('')}
- ${items.map(x=>x.k==='ph'?`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Ảnh góp vào sự kiện · ${esc(x.e.title)} (${evDate(x.e)})</p><img src="${x.p.img}" alt="" style="max-width:240px;border-radius:8px;margin-top:6px"><p>${esc(x.p.cap)}</p>${cons(x.p)}<p class="muted">Ảnh: ${esc(x.p.by)}</p>${btn('ph',x.p.id,x.e.id)}</div>`:`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Ghi âm · ${esc(x.e.title)} (${evDate(x.e)})</p><audio controls src="${x.a.src}"></audio><p class="muted">Ghi âm: ${esc(x.a.by)} · ${fmtDur(x.a.dur)}</p>${btn('au',x.a.id,x.e.id)}</div>`).join('')}
+ ${evs.map(e=>`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Sự kiện mới · ${esc(scopeName(e.scope))}${e.topic?' · '+topicName(e.topic):''}</p><h3>${esc(e.title)} · ${evDate(e)}</h3>${e.place?`<p class="muted">📍 ${esc(e.place)}${e.guess?' (dự đoán)':''}</p>`:''}<p>${esc(e.desc)}</p>${e.src?`<p class="muted">Nguồn: ${esc(e.src)}</p>`:''}${photoGrid(e,true)}${audioList(e,true)}${e.photos.length?cons(e.photos[0]):''}<p class="muted">Đóng góp: ${esc(e.by)}</p>${btn('ev',e.id)}</div>`).join('')}
+ ${figs.map(f=>`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Nhân vật mới · ${esc(scopeName(f.scope))}</p><h3>${esc(f.name)}</h3><p class="muted">${esc(f.role)} ${esc(f.period)}</p><p>${esc(f.bio)}</p><p class="muted">Đóng góp: ${esc(f.by)}</p>${btn('fg',f.id)}</div>`).join('')}
+ ${items.map(x=>x.k==='ar'?`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Bài viết, tư liệu gắn vào dấu mốc · ${esc(x.e.title)}</p><ul class="arts">${artLink(x.x)}</ul><p class="muted">Gửi: ${esc(x.x.by)}</p>${btn('ar',x.x.id,x.e.id)}</div>`:x.k==='ph'?`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Ảnh góp vào sự kiện · ${esc(x.e.title)} (${evDate(x.e)})</p><img src="${x.p.img}" alt="" style="max-width:240px;border-radius:8px;margin-top:6px"><p>${esc(x.p.cap)}</p>${cons(x.p)}<p class="muted">Ảnh: ${esc(x.p.by)}</p>${btn('ph',x.p.id,x.e.id)}</div>`:`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">Ghi âm · ${esc(x.e.title)} (${evDate(x.e)})</p><audio controls src="${x.a.src}"></audio><p class="muted">Ghi âm: ${esc(x.a.by)} · ${fmtDur(x.a.dur)}</p>${btn('au',x.a.id,x.e.id)}</div>`).join('')}
  ${posts.map(p=>`<div class="item" style="border-color:var(--red)"><p class="muted" style="margin:0">${HTYPE[p.type]} · ${esc(scopeName(p.scope))}</p><h3>${esc(p.title)}</h3><p style="white-space:pre-line">${esc(p.body)}</p><p class="muted">Tác giả: ${esc(p.by)}</p>${btn('po',p.id)}</div>`).join('')}</div>`;
 }
 function histHtml(scope,inClub){
  histInit();
  const mod=canModScope(scope);
- const nWait=S.events.filter(e=>e.scope===scope&&(e.st==='wait'||e.photos.some(p=>p.st==='wait')||e.audios.some(a=>a.st==='wait'))).length+S.posts.filter(p=>p.scope===scope&&p.st==='wait').length;
- const [t,tb]=tabs('hist'+(inClub?'c':''),[['tl','Dòng thời gian'],['po','Bài viết'],...(mod?[['wait','Chờ duyệt'+(nWait?' · '+nWait:'')]]:[])]);
- return `${tb}<div class="row" style="margin:12px 0"><button class="btn g" data-hact="newEv" data-id="${scope}">Thêm sự kiện, ảnh</button><button class="btn o" data-hact="newPost" data-id="${scope}">Viết hồi ký, cảm nghĩ</button></div>
- ${t==='tl'?timelineHtml(scope):t==='po'?postsHtml(scope):pendingHtml([scope])}
- <p class="muted" style="margin-top:14px">Mọi ảnh đều ghi tên người đóng góp. Ảnh cùng ngày được gộp vào cùng một sự kiện. Nội dung được ${scope==='hoi'?'Ban biên tập của Hội':'quản trị CLB hoặc Ban biên tập của Hội'} duyệt trước khi công khai.</p>`;
+ const nWait=S.events.filter(e=>e.scope===scope&&(e.st==='wait'||e.photos.some(p=>p.st==='wait')||e.audios.some(a=>a.st==='wait')||e.articles.some(x=>x.st==='wait'))).length+S.posts.filter(p=>p.scope===scope&&p.st==='wait').length+S.figures.filter(f=>f.scope===scope&&f.st==='wait').length;
+ const [t,tb]=tabs('hist'+(inClub?'c':''),[['home','Trang chủ'],['tl','Dòng thời gian'],['topic','Chủ đề'],['people','Nhân vật'],['po','Bài viết'],...(mod?[['wait','Chờ duyệt'+(nWait?' · '+nWait:'')]]:[])]);
+ return `${tb}<div class="row" style="margin:12px 0;flex-wrap:wrap"><button class="btn g" data-hact="newEv" data-id="${scope}">Thêm dấu mốc</button><button class="btn o" data-hact="newPost" data-id="${scope}">Viết hồi ký, cảm nghĩ</button></div>
+ ${t==='home'?homeHtml(scope):t==='tl'?timelineHtml(scope):t==='topic'?topicHtml(scope):t==='people'?figuresHtml(scope):t==='po'?postsHtml(scope):pendingHtml([scope])}
+ <p class="muted" style="margin-top:14px">Mọi ảnh đều ghi tên người đóng góp. Mỗi dấu mốc gom nhiều bài viết, ảnh và ghi âm; ảnh cùng ngày tự gộp vào cùng một dấu mốc. Nội dung được ${scope==='hoi'?'Ban biên tập của Hội':'quản trị CLB hoặc Ban biên tập của Hội'} duyệt trước khi công khai.</p>`;
 }
 V['lich-su']=()=>{
  histInit();const scope=ui.sel.hs||'hoi';
- return `<div class="top"><div><h1>Hành trình ký ức</h1><p>Lịch sử Hội và các CLB qua từng thời kỳ: sự kiện, hình ảnh, ghi âm kể chuyện và bài viết do chính thành viên đóng góp.</p></div><select id="hs" class="in" aria-label="Chọn lịch sử">${opts([['hoi','Lịch sử Hội'],...S.clubs.map(c=>[c.id,c.name])],scope)}</select></div>
+ return `<div class="top"><div><h1>Hành trình ký ức</h1><p>Lịch sử Hội và các CLB qua từng thời kỳ: sự kiện, nhân vật, hình ảnh, ghi âm kể chuyện và bài viết do chính thành viên đóng góp.</p></div><select id="hs" class="in" aria-label="Chọn lịch sử">${opts([['hoi','Lịch sử Hội'],...S.clubs.map(c=>[c.id,c.name])],scope)}</select></div>
  <h2 class="sec" style="margin-top:0">${esc(scopeName(scope))}</h2>${histHtml(scope,false)}`;
 };
 function storyList(scope){return histHtml(scope,true)}
@@ -584,10 +700,13 @@ function addAudio(id,src,dur){const e=S.events.find(x=>x.id===id);if(!e)return;e
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-hact]');if(!b)return;const a=b.dataset.hact,id=b.dataset.id;histInit();
  if(a==='pt'){ui.sel.pt=id;render();return}
+ if(a==='topic'){ui.sel.topic=id;ui.tab['hist']='topic';ui.tab['histc']='topic';render();return}
  if(a==='zoom'){const e=S.events.find(x=>x.id===b.dataset.ev),p=e.photos.find(x=>x.id===id);modal(`<img src="${p.img}" alt="${esc(p.cap||e.title)}" style="width:100%;border-radius:10px"><p>${esc(p.cap)}</p><p class="muted">${esc(e.title)} · ${evDate(e)} · Ảnh: ${esc(p.by)}</p><button class="btn o" data-act="close">Đóng</button>`);return}
- if(a==='newEv'){modal(hForm('Thêm sự kiện, hình ảnh','ev',`<input type="hidden" name="scope" value="${id}"><p class="muted full" style="margin:0">${esc(scopeName(id))}</p><label class="f full">Tên sự kiện<input name="title" required placeholder="Ví dụ: Giải truyền thống lần thứ 5"></label><label class="f">Ngày (nếu biết)<input type="date" name="d" max="${TODAY}"></label><label class="f">Năm<input type="number" name="y" min="1990" max="${YEAR}" value="${YEAR}" required></label><label class="f full">Địa điểm<input name="place" placeholder="Sân golf, thành phố"></label><label class="row full"><input type="checkbox" name="guess" style="width:22px;height:22px"> Địa điểm là dự đoán, chưa chắc chắn</label><label class="f full">Kể lại sự kiện<textarea name="desc" rows="3"></textarea></label><label class="f full">Ảnh (chọn được nhiều ảnh)<input type="file" name="img" accept="image/*" multiple></label><label class="f full">Chú thích ảnh<input name="cap" placeholder="Ai trong ảnh, khoảnh khắc gì"></label>${consentBoxes}<p class="muted full">Nếu đã có sự kiện cùng ngày, ảnh sẽ được gộp vào sự kiện đó. Mỗi ảnh ghi tên bạn là người đóng góp.</p>`,'Gửi'));return}
+ if(a==='newEv'){modal(hForm('Thêm dấu mốc','ev',`<input type="hidden" name="scope" value="${id}"><p class="muted full" style="margin:0">${esc(scopeName(id))}</p><label class="f full">Tên dấu mốc<input name="title" required placeholder="Ví dụ: Giải truyền thống lần thứ 5"></label><label class="f">Ngày (nếu biết)<input type="date" name="d" max="${TODAY}"></label><label class="f">Năm<input type="number" name="y" min="1990" max="${YEAR}" value="${YEAR}" required></label><label class="f">Chủ đề<select name="topic">${opts(TOPICS,'giai')}</select></label><label class="f full">Địa điểm<input name="place" placeholder="Sân golf, thành phố"></label><label class="row full"><input type="checkbox" name="guess" style="width:22px;height:22px"> Địa điểm là dự đoán, chưa chắc chắn</label><label class="f full">Kể lại sự kiện<textarea name="desc" rows="3"></textarea></label><label class="f full">Nguồn tư liệu (nếu có)<input name="src" placeholder="Ví dụ: biên bản, bài báo, lời kể của…"></label><label class="f full">Ảnh (chọn được nhiều ảnh)<input type="file" name="img" accept="image/*" multiple></label><label class="f full">Chú thích ảnh<input name="cap" placeholder="Ai trong ảnh, khoảnh khắc gì"></label>${consentBoxes}<p class="muted full">Nếu đã có sự kiện cùng ngày, ảnh sẽ được gộp vào sự kiện đó. Mỗi ảnh ghi tên bạn là người đóng góp.</p>`,'Gửi'));return}
+ if(a==='addArt'){const e=S.events.find(x=>x.id===id);modal(hForm('Thêm bài viết, tư liệu · '+esc(e.title),'ar',`<p class="muted full" style="margin:0">Gắn một bài báo, văn bản hoặc tư liệu vào dấu mốc này, thay vì đăng thành bài riêng.</p><label class="f full">Tiêu đề<input name="t" required></label><label class="f">Nguồn (báo, đơn vị)<input name="o" required placeholder="Ví dụ: Báo Tiền Phong"></label><label class="f">Ngày đăng<input type="date" name="d" max="${TODAY}"></label><label class="f full">Đường link (nếu có)<input name="u" type="url" placeholder="https://…"></label>`,'Gửi',`data-id="${id}"`));return}
+ if(a==='newFig'){modal(hForm('Thêm nhân vật','fg',`<input type="hidden" name="scope" value="${id}"><label class="f full">Họ tên<input name="name" required placeholder="Ví dụ: Ông Nguyễn Văn A"></label><label class="f">Vai trò<input name="role" required placeholder="Chủ tịch CLB, VĐV…"></label><label class="f">Giai đoạn<input name="period" placeholder="2015–2020"></label><label class="f full">Đóng góp, kỷ niệm<textarea name="bio" rows="4" required></textarea></label><label class="f full">Ảnh chân dung (nếu có)<input type="file" name="img" accept="image/*"></label><label class="f full">Nguồn tư liệu<input name="src"></label><label class="row full"><input type="checkbox" name="consent" required style="width:22px;height:22px"> Người được giới thiệu (hoặc gia đình) đã đồng ý</label>`,'Gửi duyệt'));return}
  if(a==='addPhoto'){const e=S.events.find(x=>x.id===id);modal(hForm('Góp ảnh · '+esc(e.title),'ph',`<label class="f full">Ảnh (chọn được nhiều ảnh)<input type="file" name="img" accept="image/*" multiple required></label><label class="f full">Chú thích ảnh<input name="cap"></label>${consentBoxes}`,'Gửi ảnh',`data-id="${id}"`));return}
- if(a==='newPost'){modal(hForm('Viết hồi ký, cảm nghĩ','po',`<input type="hidden" name="scope" value="${id}"><label class="f">Loại bài<select name="type">${opts([['hk','Hồi ký'],['cn','Cảm nghĩ']],'hk')}</select></label><label class="f full">Tiêu đề<input name="title" required></label><label class="f full">Nội dung<textarea name="body" rows="8" required></textarea></label><p class="muted full">Bài được Ban biên tập duyệt trước khi đăng.</p>`,'Gửi duyệt'));return}
+ if(a==='newPost'){modal(hForm('Viết hồi ký, cảm nghĩ','po',`<input type="hidden" name="scope" value="${id}"><label class="f">Loại bài<select name="type">${opts([['hk','Hồi ký'],['cn','Cảm nghĩ']],'hk')}</select></label><label class="f">Gắn vào dấu mốc<select name="ev">${opts([['','(không gắn)'],...okEvents(id).slice().reverse().map(e=>[e.id,e.y+' · '+e.title.slice(0,50)])],'')}</select></label><label class="f full">Tiêu đề<input name="title" required></label><label class="f full">Nội dung<textarea name="body" rows="8" required></textarea></label><p class="muted full">Bài được Ban biên tập duyệt trước khi đăng.</p>`,'Gửi duyệt'));return}
  if(a==='rec'){recUi(id);return}
  if(a==='recStart'){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st,{audioBitsPerSecond:24000});const ch=[];const t0=Date.now();
    REC={mr,st,id,t0};mr.ondataavailable=x=>ch.push(x.data);mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC.iv);const dur=(Date.now()-t0)/1000;const blob=new Blob(ch,{type:mr.mimeType||'audio/webm'});const src=await blobToData(blob);REC.src=src;REC.dur=dur;
@@ -599,8 +718,9 @@ document.addEventListener('click',async ev=>{
  if(a==='recSend'){if(REC&&REC.src)addAudio(REC.id,REC.src,Math.min(300,REC.dur));return}
  if(a==='ok'||a==='no'){const k=b.dataset.k;
   if(k==='ev'){const e=S.events.find(x=>x.id===id);if(a==='ok'){e.st='ok';e.photos.forEach(p=>p.st='ok');e.audios.forEach(x=>x.st='ok')}else S.events=S.events.filter(x=>x.id!==id)}
-  if(k==='ph'||k==='au'){const e=S.events.find(x=>x.id===b.dataset.ev);const arr=k==='ph'?'photos':'audios';if(a==='ok')e[arr].find(x=>x.id===id).st='ok';else e[arr]=e[arr].filter(x=>x.id!==id)}
+  if(k==='ph'||k==='au'||k==='ar'){const e=S.events.find(x=>x.id===b.dataset.ev);const arr=k==='ph'?'photos':k==='au'?'audios':'articles';if(a==='ok')e[arr].find(x=>x.id===id).st='ok';else e[arr]=e[arr].filter(x=>x.id!==id)}
   if(k==='po'){if(a==='ok')S.posts.find(x=>x.id===id).st='ok';else S.posts=S.posts.filter(x=>x.id!==id)}
+  if(k==='fg'){if(a==='ok')S.figures.find(x=>x.id===id).st='ok';else S.figures=S.figures.filter(x=>x.id!==id)}
   save();render();toast(a==='ok'?'Đã duyệt đăng':'Đã từ chối');return}
 });
 document.addEventListener('submit',async ev=>{
@@ -614,9 +734,11 @@ document.addEventListener('submit',async ev=>{
   const scope=v('scope'),dd=v('d'),y=dd?+dd.slice(0,4):+v('y');
   const same=dd&&S.events.find(x=>x.scope===scope&&x.d===dd);
   if(same){same.photos.push(...mk(same));if(v('desc')&&!same.desc)same.desc=v('desc');return fin('Đã gộp vào sự kiện cùng ngày: '+same.title)}
-  const e={id:'ev'+Date.now(),scope,y,d:dd,title:v('title'),place:v('place'),guess:!!d.get('guess'),desc:v('desc'),by:myName(),st:canModScope(scope)?'ok':'wait',photos:[],audios:[]};
+  const e={id:'ev'+Date.now(),scope,y,d:dd,topic:v('topic'),title:v('title'),place:v('place'),guess:!!d.get('guess'),desc:v('desc'),src:v('src'),by:myName(),st:canModScope(scope)?'ok':'wait',photos:[],audios:[]};
   e.photos=mk(e);S.events.push(e);return fin(e.st==='ok'?'Đã thêm sự kiện':'Đã gửi, chờ duyệt')}
- if(k==='po'){const sc=v('scope');S.posts.push({id:'po'+Date.now(),scope:sc,type:v('type'),title:v('title'),body:v('body'),by:myName(),d:TODAY,st:canModScope(sc)?'ok':'wait'});return fin(canModScope(sc)?'Đã đăng bài':'Đã gửi bài, chờ duyệt')}
+ if(k==='ar'){const e=S.events.find(x=>x.id===f.dataset.id);e.articles.push({id:'ar'+Date.now(),t:v('t'),o:v('o'),u:v('u'),d:v('d'),by:myName(),st:canModScope(e.scope)?'ok':'wait'});return fin(canModScope(e.scope)?'Đã gắn vào dấu mốc':'Đã gửi, chờ duyệt')}
+ if(k==='fg'){const sc=v('scope');const imgs=await readImgs(d.getAll('img'));S.figures.push({id:'fg'+Date.now(),scope:sc,name:v('name'),role:v('role'),period:v('period'),bio:v('bio'),src:v('src'),img:imgs[0]||'',by:myName(),st:canModScope(sc)?'ok':'wait'});return fin(canModScope(sc)?'Đã thêm nhân vật':'Đã gửi, chờ duyệt')}
+ if(k==='po'){const sc=v('scope');S.posts.push({id:'po'+Date.now(),scope:sc,ev:v('ev'),type:v('type'),title:v('title'),body:v('body'),by:myName(),d:TODAY,st:canModScope(sc)?'ok':'wait'});return fin(canModScope(sc)?'Đã đăng bài':'Đã gửi bài, chờ duyệt')}
  if(k==='aufile'){const file=d.get('f');if(!file||!file.size){toast('Chọn một file ghi âm');return}
   const src=await blobToData(file);const dur=await new Promise(r=>{const au=new Audio();au.preload='metadata';au.onloadedmetadata=()=>r(au.duration);au.onerror=()=>r(NaN);au.src=src});
   if(!isFinite(dur)){toast('Không đọc được file ghi âm này');return}if(dur>305){toast('File dài hơn 5 phút. Vui lòng cắt ngắn lại.');return}
@@ -770,7 +892,7 @@ S.clubs.forEach(c=>{if(!c.code)c.code='HNGA-CLB-'+c.id.slice(1).padStart(3,'0')}
 S.golfers.forEach(g=>{if(g.code.startsWith('HN-'))g.code='HNGA-'+g.code.slice(3)});
 const SB_URL='https://vzgjrwphhgfpwnxuljzy.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6Z2pyd3BoaGdmcHdueHVsanp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODI3NjcsImV4cCI6MjExMjY1ODc2N30.aqMX8ddOAnWgUBF05Iaex_snHYJeT-1j0ZASVvlEdBQ';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
-const COLS=['events','posts','people','clubs','golfers','courses','goals','tasks','directives','meetings','ledger','tours','hTours','reports','stories','offers','claims','bookings','kids','msgs','polls','res','ctasks'];
+const COLS=['events','posts','figures','people','clubs','golfers','courses','goals','tasks','directives','meetings','ledger','tours','hTours','reports','stories','offers','claims','bookings','kids','msgs','polls','res','ctasks'];
 var DEMO=false,members=[],meM=null,booted=false,flushing=false,timer=null;const synced=new Map();
 const isAdmin=()=>!!(meM&&meM.is_admin);
 const VNC_APPS=[['https://app.vncentre.net','Golf Passport','Hồ sơ golfer, hành trình tập luyện, mã QR'],['https://giai.vncentre.net','Giải đấu VN Centre','Lịch giải, kết quả, điểm trực tiếp'],['https://courses.vncentre.net','Sân golf','Thông tin các sân golf'],['https://tapgolf.vncentre.net','Sân tập golf','Sân tập, driving range, phòng golf 3D']];
@@ -788,7 +910,7 @@ async function loadAudit(){const {data}=await sb.from('audit_log').select('*').o
 async function pushAll(){ensureIds();const rows=[];COLS.forEach(c=>(S[c]||[]).forEach((x,i)=>{x._o=i;rows.push({kind:c,id:String(x.id),data:x})}));for(let i=0;i<rows.length;i+=200){const {error}=await sb.from('docs').upsert(rows.slice(i,i+200));if(error)throw error}}
 function setMe(){const m=meM;if(m.kind==='person'){S.me.role=m.role;S.me.pid=m.ref}else if(m.kind==='club'){S.me.role='CLB';S.me.club=m.ref}else{S.me.role='GF';S.me.gf=m.ref}
  $('#who-code').textContent=m.code+' · '+m.email;document.querySelectorAll('#role,#ident,label[for=role]').forEach(e=>e.style.display=isAdmin()?'':'none')}
-function demoBoot(){DEMO=true;try{const d=JSON.parse(localStorage.getItem('hnga-demo')||'null');if(d&&d.v===S.v)S=d}catch(e){}if(addNQ()|fixDues1205())save();ensureIds();
+function demoBoot(){DEMO=true;try{const d=JSON.parse(localStorage.getItem('hnga-demo')||'null');if(d&&d.v===S.v)S=d}catch(e){}if(addNQ()|fixDues1205()|histInit()|HCH){HCH=false;save()}ensureIds();
  $('#who-code').textContent='Bản demo · dữ liệu chỉ lưu trên máy này';$('#logout').textContent='Đăng nhập';document.querySelectorAll('#role,#ident,label[for=role]').forEach(e=>e.style.display='');
  $('#login').classList.remove('on');document.body.style.overflow='';const ok=VIEWS.filter(allowed);if(!ok.some(v=>v.id===location.hash.slice(1)))location.hash=ok[0].id;route()}
 async function boot(session){if(booted)return;booted=true;DEMO=false;useRealDate();lscreen('<p style="margin:60px auto;text-align:center" class="muted">Đang tải dữ liệu của Hội…</p>');
@@ -796,7 +918,7 @@ async function boot(session){if(booted)return;booted=true;DEMO=false;useRealDate
   if(!meM){booted=false;infoScreen('Email chưa được Hội cấp quyền',`Email <b>${esc(email)}</b> đã đăng nhập nhưng chưa có trong danh sách của Hội. Liên hệ Văn phòng Hội để được cấp quyền.`,true);return}
   let rows=await loadAll();
   if(!rows.length){if(!isAdmin()){booted=false;infoScreen('Hội chưa khởi tạo dữ liệu','Quản trị viên cần đăng nhập lần đầu để khởi tạo.',true);return}S=realSeed();migrate();ensureIds();await pushAll();rows=await loadAll()}
-  applyRows(rows);migrate();await loadAudit();setMe();if(addNQ()|fixDues1205())save();const bn=document.querySelector('p.demo');if(bn)bn.innerHTML='<b>Dữ liệu thật của Hội</b> · ngày '+dmy(TODAY)+'<span class="dlong"> · mọi thay đổi được lưu chung và ghi nhật ký</span>';$('#login').classList.remove('on');document.body.style.overflow='';const ok=VIEWS.filter(allowed);if(!ok.some(v=>v.id===location.hash.slice(1)))location.hash=ok[0].id;route();
+  applyRows(rows);migrate();await loadAudit();setMe();if(addNQ()|fixDues1205()|HCH){HCH=false;save()}const bn=document.querySelector('p.demo');if(bn)bn.innerHTML='<b>Dữ liệu thật của Hội</b> · ngày '+dmy(TODAY)+'<span class="dlong"> · mọi thay đổi được lưu chung và ghi nhật ký</span>';$('#login').classList.remove('on');document.body.style.overflow='';const ok=VIEWS.filter(allowed);if(!ok.some(v=>v.id===location.hash.slice(1)))location.hash=ok[0].id;route();
   setInterval(pull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
  }catch(e){booted=false;infoScreen('Không tải được dữ liệu',esc(e.message||String(e)),true)}}
 async function pull(){if(!booted||flushing||timer||document.hidden||$('#modal').classList.contains('on'))return;const a=document.activeElement;if(a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName))return;try{const rows=await loadAll();if(timer||flushing)return;applyRows(rows);await loadAudit();render()}catch(e){}}
