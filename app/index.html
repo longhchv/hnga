@@ -321,19 +321,19 @@ V['trang-chinh']=()=>{
  return `<div class="top"><div><h1>Xin chào ${esc(P(me().pid).name)}</h1><p>Ba việc cần xem hôm nay.</p></div></div>${nb}
  <h2 class="sec">1. Chỉ đạo mới · ${unr.length}</h2><div class="list">${unr.map(d=>`<div class="item"><h3 style="font-size:21px">${esc(d.title)}</h3><p style="margin:6px 0 12px">${esc(d.body)}</p><p class="muted">${esc(P(d.by).name)} · ${dmy(d.d)}</p><button class="btn g" data-act="read" data-id="${d.id}">Tôi đã đọc</button></div>`).join('')||'<p class="note">Bạn đã đọc hết chỉ đạo.</p>'}</div>
  <h2 class="sec">2. Việc của tôi · ${mine.length}</h2><div class="list">${mine.map(t=>`<div class="item" style="${overdue(t)?'border-color:var(--red)':''}"><h3 style="font-size:21px">${esc(t.title)}</h3><p style="margin:4px 0 12px">Hạn ${dmy(t.due)} ${statusTag(t)}</p><div class="row"><button class="btn ${t.status==='doing'?'':'o'}" data-act="setTask" data-id="${t.id}" data-v="doing">Đang làm</button><button class="btn g" data-act="setTask" data-id="${t.id}" data-v="done">Đã xong</button></div></div>`).join('')||'<p class="note">Bạn không có việc nào đang mở.</p>'}</div>
- <h2 class="sec">3. Tình hình chung</h2><div class="grid"><a class="tile ${yr>=50?'ok':''}" href="#muc-tieu"><span class="big">${S.goals.length?yr+'%':'—'}</span><b>${S.goals.length?'kế hoạch năm '+YEAR:'chưa có chỉ tiêu năm'}</b></a><a class="tile ${over?'':'ok'}" href="#giao-viec"><span class="big">${over}</span><b>việc quá hạn</b></a><div class="tile"><span class="big">${S.clubs.filter(c=>!c.paid).length}</span><b>CLB chưa nộp hội phí</b></div></div>`;
+ <h2 class="sec">3. Tình hình chung</h2><div class="grid"><a class="tile ${yr>=50?'ok':''}" href="#muc-tieu"><span class="big">${S.goals.length?yr+'%':'—'}</span><b>${S.goals.length?'kế hoạch năm '+YEAR:'chưa có chỉ tiêu năm'}</b></a><a class="tile ${over?'':'ok'}" href="#giao-viec"><span class="big">${over}</span><b>việc quá hạn</b></a><div class="tile"><span class="big">${S.clubs.filter(c=>!c.paid&&!c.test).length}</span><b>CLB chưa nộp hội phí</b></div></div>`;
 };
 V['tong-quan']=()=>{
- const paid=S.clubs.filter(c=>c.paid).length, over=S.tasks.filter(overdue);
+ const paid=S.clubs.filter(c=>c.paid&&!c.test).length, over=S.tasks.filter(overdue);
  const golfers=S.clubs.reduce((a,c)=>a+c.members,0);
  const yr=Math.round(DIR.map((_,i)=>dirPct(i,'y')??0).reduce((a,b)=>a+b,0)/5);
  const thu=S.ledger.filter(e=>e.t==='thu'&&e.st==='ok').reduce((a,e)=>a+e.a,0),chi=S.ledger.filter(e=>e.t==='chi'&&e.st==='ok').reduce((a,e)=>a+e.a,0);
  const wait=S.ledger.filter(e=>e.st==='wait').length;
- return `<div class="top"><div><h1>${S.goals.length?`Sau ${CURQ+1} quý, Hội đạt ${yr}% kế hoạch năm ${YEAR}`:`Đầu nhiệm kỳ IV · ${dmy(TODAY)}`}</h1><p>${over.length} việc quá hạn, ${S.clubs.length-paid} CLB chưa nộp hội phí, ${wait} khoản chi đang chờ duyệt.</p></div></div>
+ return `<div class="top"><div><h1>${S.goals.length?`Sau ${CURQ+1} quý, Hội đạt ${yr}% kế hoạch năm ${YEAR}`:`Đầu nhiệm kỳ IV · ${dmy(TODAY)}`}</h1><p>${over.length} việc quá hạn, ${S.clubs.filter(c=>!c.test).length-paid} CLB chưa nộp hội phí, ${wait} khoản chi đang chờ duyệt.</p></div></div>
  <div class="grid">
- <div class="card kpi"><b>${S.clubs.length}</b><span>CLB thành viên chính thức (trên 161 CLB đăng ký trong nhiệm kỳ III)</span></div>
+ <div class="card kpi"><b>${S.clubs.filter(c=>!c.test).length}</b><span>CLB thành viên chính thức (trên 161 CLB đăng ký trong nhiệm kỳ III)</span></div>
  <div class="card kpi"><b>52.000</b><span>golfer chơi tại Hà Nội (khoảng, theo báo cáo BCH khóa III ngày 05/12/2026)</span></div>
- <div class="card kpi"><b>${Math.round(paid/S.clubs.length*100)}%</b><span>CLB đã nộp hội phí</span></div>
+ <div class="card kpi"><b>${Math.round(paid/S.clubs.filter(c=>!c.test).length*100)}%</b><span>CLB đã nộp hội phí</span></div>
  <div class="card kpi ${over.length?'alert':''}"><b>${over.length}</b><span>việc quá hạn</span></div>
  ${can('fin')?`<div class="card kpi"><b>${Math.round((thu-chi)/1e6).toLocaleString('vi-VN')}</b><span>số dư quỹ Hội ghi trên app (triệu đ)</span></div>`:''}
  </div>
@@ -495,7 +495,7 @@ V['bao-cao-clb']=()=>{
  else if(t==='reg')h+=`<div class="list">${S.hTours.map(x=>{const mine=cid&&x.regs.find(r=>r.club===cid);return `<div class="item"><div class="row sp"><h3>${esc(x.name)}</h3><span class="muted">${dmy(x.d)}</span></div><p class="muted">${x.regs.length}/${x.slots} CLB đã đăng ký: ${esc(x.regs.map(r=>C(r.club).name).join(', ')||'chưa có')}</p>${cid?(mine?`<span class="tag g">CLB đã đăng ký ${mine.team.length} người</span>`:(clubPaid(cid)?`<button class="btn g s" data-act="hreg" data-id="${x.id}">Đăng ký đội</button>`:'<span class="tag r">Cần nộp hội phí để đăng ký</span>')):''}</div>`}).join('')}</div>`;
  else h+=`${cid?`<form class="card form" data-form="rep"><label class="f">Tháng<input type="month" name="m" value="${TODAY.slice(0,7)}" required></label><label class="f">Số giải đã tổ chức<input type="number" name="tours" min="0" value="1"></label><label class="f">Thành viên mới<input type="number" name="newm" min="0" value="0"></label><label class="f full">Hoạt động golf trẻ<input name="junior"></label><label class="f full">Kiến nghị với Hội<textarea name="note" rows="2"></textarea></label><div><button class="btn g">Gửi báo cáo</button></div></form>`:''}
  <div class="card scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Tháng</th><th>CLB</th><th class="num">Giải</th><th class="num">Thành viên mới</th><th>Golf trẻ</th><th>Kiến nghị</th></tr></thead><tbody>${S.reports.filter(x=>!cid||x.club===cid).slice().reverse().map(x=>`<tr><td>${esc(x.m)}</td><td>${esc(C(x.club).name)}</td><td class="num">${x.tours}</td><td class="num">${x.newm}</td><td>${esc(x.junior)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div>
- ${!cid?`<p class="muted">${S.clubs.length-new Set(S.reports.filter(x=>x.m===PREVM()).map(x=>x.club)).size} CLB chưa gửi báo cáo tháng ${+PREVM().slice(5)}.</p>`:''}`;
+ ${!cid?`<p class="muted">${S.clubs.filter(c=>!c.test).length-new Set(S.reports.filter(x=>x.m===PREVM()).map(x=>x.club)).size} CLB chưa gửi báo cáo tháng ${+PREVM().slice(5)}.</p>`:''}`;
  return h;
 };
 
@@ -710,6 +710,12 @@ function storyList(scope){return histHtml(scope,true)}
 const consentBoxes=`<label class="row full"><input type="checkbox" name="consent" style="width:22px;height:22px"> Những người trong ảnh đã đồng ý cho đăng</label><label class="row full"><input type="checkbox" name="kids" style="width:22px;height:22px"> Ảnh có các bạn nhỏ và phụ huynh đã đồng ý</label>`;
 function hForm(title,k,body,btn,extra){return `<h2 style="margin-bottom:14px">${title}</h2><form class="form" data-hform="${k}" ${extra||''}>${body}<div class="row full"><button class="btn g">${btn}</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`}
 async function readImgs(files){const out=[];for(const f of files){if(f&&f.size){const d=await readImg(f);if(d)out.push(d)}}return out}
+/* CLB thử nghiệm trên bản thật: để các CLB thử luồng mà không lẫn vào 81 CLB chính thức */
+const TEST_CLUB='kt';
+function addTestClub(){if(!S.clubs||S.clubs.some(c=>c.id===TEST_CLUB))return false;
+ S.clubs.push({id:TEST_CLUB,name:'CLB THỬ NGHIỆM HNGA',pres:'Chủ tịch (thử nghiệm)',ttk:'Tổng Thư ký (thử nghiệm)',paid:false,pd:'',members:3,junior:false,kids:0,intro:'CLB dùng để các CLB thử app trước khi dùng thật. Không phải CLB thành viên, không tính vào số liệu của Hội.',events:[],fin:[],posts:[],test:true});
+ S.golfers=S.golfers||[];[['mt1','HN-T01','Hội viên thử nghiệm 1'],['mt2','HN-T02','Hội viên thử nghiệm 2'],['mt3','HN-T03','Hội viên thử nghiệm 3']].forEach(([id,code,name])=>{if(!S.golfers.some(g=>g.id===id))S.golfers.push({id,code,name,club:TEST_CLUB,rounds:[],vnc:'',consent:{hcp:false,res:false},test:true})});
+ return true}
 /* ---------- Trang công khai: CLB gửi nội dung, Hội duyệt rồi mới lên trang chủ ---------- */
 const PUB_KIND={'ho-so':'Hồ sơ CLB','tin':'Tin tức','tb':'Thông báo','ls':'Dấu mốc lịch sử'};
 const PUB_ST={clb:['Chờ CLB duyệt','y'],cho:['CLB đã duyệt · chờ Hội duyệt','y'],ok:['Đang hiện trên trang chủ','g'],no:['Hội chưa duyệt','r'],cu:['Đã thay bằng bản mới','']};
@@ -750,7 +756,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pact]');
  if(a==='no'&&cadm){modal(`<h2 style="margin-bottom:10px">Chưa duyệt nội dung này</h2><form class="form" data-pform="reject" data-id="${p.id}"><label class="f full">Lý do, để thành viên sửa lại<textarea name="note" rows="3" required></textarea></label><div class="row full"><button class="btn r">Gửi lý do</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`);return}
  if(!can('mod'))return;
  if(a==='ok'){if(p.kind==='ho-so'){S.pubs.forEach(x=>{if(x!==p&&x.club===p.club&&x.kind==='ho-so'&&x.st==='ok')x.st='cu'});const c=S.clubs.find(x=>x.id===p.club);if(c&&p.data.intro)c.intro=p.data.intro}
-  p.st='ok';p.note='';p.okBy=myName();p.okD=TODAY;save();render();toast('Đã duyệt, nội dung sẽ hiện trên trang chủ');return}
+  p.st='ok';p.note='';p.okBy=myName();p.okD=TODAY;save();render();toast(p.club===TEST_CLUB?'Đã duyệt. CLB thử nghiệm nên không hiện trên trang chủ':'Đã duyệt, nội dung sẽ hiện trên trang chủ');return}
  if(a==='no'){modal(`<h2 style="margin-bottom:10px">Chưa duyệt nội dung này</h2><form class="form" data-pform="reject" data-id="${p.id}"><label class="f full">Lý do, để CLB sửa lại<textarea name="note" rows="3" required></textarea></label><div class="row full"><button class="btn r">Gửi lại cho CLB</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`);return}
  if(a==='hide'){p.st='no';p.note='Văn phòng Hội đã gỡ khỏi trang chủ';save();render();toast('Đã gỡ khỏi trang chủ')}});
 document.addEventListener('submit',async ev=>{const f=ev.target.closest('form[data-pform]');if(!f)return;ev.preventDefault();pubInit();
@@ -880,8 +886,8 @@ function isTo(m){const r=me().role,t=m.to;
  return false}
 const inbox=()=>S.msgs.filter(isTo).slice().reverse();
 const unread=()=>inbox().filter(m=>!m.reads.includes(myId())).length;
-function recips(m){const t=m.to;if(t.type==='ban')return S.people.filter(p=>t.v.some(b=>BAN[b].some(x=>x===p.role||(p.also||[]).includes(x)))).length;if(t.type==='clubs')return t.v==='all'?S.clubs.length:t.v.length;return S.golfers.filter(g=>g.club===t.club&&(t.group==='all'||g.ban===t.group)).length}
-function toLabel(m){const t=m.to;if(t.type==='ban')return t.v.map(b=>BANNAME[b]).join(', ');if(t.type==='clubs')return t.v==='all'?`Tất cả ${S.clubs.length} CLB`:t.v.map(c=>C(c).name).join(', ');return (t.group==='all'?'Toàn bộ thành viên ':t.group+' · ')+C(t.club).name}
+function recips(m){const t=m.to;if(t.type==='ban')return S.people.filter(p=>t.v.some(b=>BAN[b].some(x=>x===p.role||(p.also||[]).includes(x)))).length;if(t.type==='clubs')return t.v==='all'?S.clubs.filter(c=>!c.test).length:t.v.length;return S.golfers.filter(g=>g.club===t.club&&(t.group==='all'||g.ban===t.group)).length}
+function toLabel(m){const t=m.to;if(t.type==='ban')return t.v.map(b=>BANNAME[b]).join(', ');if(t.type==='clubs')return t.v==='all'?`Tất cả ${S.clubs.filter(c=>!c.test).length} CLB`:t.v.map(c=>C(c).name).join(', ');return (t.group==='all'?'Toàn bộ thành viên ':t.group+' · ')+C(t.club).name}
 function targets(){const r=me().role;return({BTV:[['ban:BCH','Ban Chấp hành (15 ủy viên)'],['ban:TTK','Ban Tổng Thư ký'],['ban:KT','Văn phòng Hội'],['ban:BKT','Ban Kiểm tra'],['clubs:all','Tất cả CLB thành viên']],
  BCH:[['ban:TTK','Ban Tổng Thư ký (giao triển khai)'],['ban:KT','Văn phòng Hội'],['ban:BTV','Báo cáo lên Ban Thường vụ']],
  TTK:[['ban:KT','Văn phòng Hội'],['clubs:all','Tất cả CLB thành viên'],['clubs:pick','Chọn một số CLB'],['ban:BTV','Báo cáo lên Ban Thường vụ']],
@@ -997,7 +1003,7 @@ async function boot(session){if(booted)return;booted=true;DEMO=false;useRealDate
   if(!meM){booted=false;infoScreen('Email chưa được Hội cấp quyền',`Email <b>${esc(email)}</b> đã đăng nhập nhưng chưa có trong danh sách của Hội. Liên hệ Văn phòng Hội để được cấp quyền.`,true);return}
   let rows=await loadAll();
   if(!rows.length){if(!isAdmin()){booted=false;infoScreen('Hội chưa khởi tạo dữ liệu','Quản trị viên cần đăng nhập lần đầu để khởi tạo.',true);return}S=realSeed();migrate();ensureIds();await pushAll();rows=await loadAll()}
-  applyRows(rows);migrate();await loadAudit();setMe();if(addNQ()|fixDues1205()|HCH){HCH=false;save()}const bn=document.querySelector('p.demo');if(bn)bn.innerHTML='<b>Dữ liệu thật của Hội</b> · ngày '+dmy(TODAY)+'<span class="dlong"> · mọi thay đổi được lưu chung và ghi nhật ký</span>';$('#login').classList.remove('on');document.body.style.overflow='';const ok=VIEWS.filter(allowed);if(!ok.some(v=>v.id===location.hash.slice(1)))location.hash=ok[0].id;route();
+  applyRows(rows);migrate();await loadAudit();setMe();if(addNQ()|fixDues1205()|(isAdmin()&&addTestClub())|HCH){HCH=false;save()}const bn=document.querySelector('p.demo');if(bn)bn.innerHTML='<b>Dữ liệu thật của Hội</b> · ngày '+dmy(TODAY)+'<span class="dlong"> · mọi thay đổi được lưu chung và ghi nhật ký</span>';$('#login').classList.remove('on');document.body.style.overflow='';const ok=VIEWS.filter(allowed);if(!ok.some(v=>v.id===location.hash.slice(1)))location.hash=ok[0].id;route();
   setInterval(pull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
  }catch(e){booted=false;infoScreen('Không tải được dữ liệu',esc(e.message||String(e)),true)}}
 async function pull(){if(!booted||flushing||timer||document.hidden||$('#modal').classList.contains('on'))return;const a=document.activeElement;if(a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName))return;try{const rows=await loadAll();if(timer||flushing)return;applyRows(rows);await loadAudit();render()}catch(e){}}
