@@ -418,7 +418,7 @@ V['clb']=()=>{
 };
 function clubPage(id){
  const c=C(id),mine=me().role==='CLB'&&me().club===id,admin=mine||can('mod');
- const [t,tb]=tabs('cp',[['info','Giới thiệu'],['org','Cơ cấu CLB'],['mem','Thành viên'],['ev','Lịch giải'],['fin','Tài chính CLB'],['his','Lịch sử']].concat(admin?[['pub','Trang công khai']]:[]));
+ const [t,tb]=tabs('cp',[['info','Giới thiệu'],['org','Cơ cấu CLB'],['mem','Thành viên'],['ev','Lịch giải'],['fin','Tài chính CLB'],['his','Lịch sử']].concat(admin||(me().role==='GF'&&pubMyClub()===id)?[['pub','Trang công khai']]:[]));
  const mem=S.golfers.filter(g=>g.club===id);
  let h=`<div class="top"><div>${me().role!=='CLB'?'<button class="btn o s" data-act="clubs">← Danh sách CLB</button>':''}<h1 style="margin-top:8px">${esc(c.name)}</h1><p>Chủ tịch / đại diện: ${esc(c.pres)} · TTK / đầu mối: ${esc(c.ttk)} · ${c.paid?'<span class="tag g">Thẻ hội viên có hiệu lực</span>':'<span class="tag r">Chưa nộp hội phí</span>'}</p></div></div>${tb}`;
  if(t==='info')h+=`<div class="card"><p style="margin-top:0">${c.intro?esc(c.intro):'CLB chưa cập nhật phần giới thiệu.'}</p>${c.paid?`<p class="muted">Hội phí ghi nhận ngày ${esc(c.pd)}.</p>`:''}${c.junior?`<p class="note">CLB có nhóm golf trẻ với ${c.kids} bạn nhỏ là con em hội viên.</p>`:''}</div>`;
@@ -427,7 +427,7 @@ function clubPage(id){
  if(t==='ev')h+=`<div class="list">${c.events.map(e=>`<div class="item"><h3>${esc(e.t)}</h3><p class="muted" style="margin:0">${dmy(e.d)}</p></div>`).join('')}${S.tours.filter(x=>x.club===id).map(x=>`<div class="item"><h3>${esc(x.name)}</h3><p class="muted" style="margin:0">${dmy(x.d)} · ${esc(CO(x.co).name)} · ${x.regs.length} người đăng ký</p></div>`).join('')}</div>`;
  if(t==='fin'){if(!(admin||can('fin')))h+=roleNote('Chỉ quản trị CLB, Ban Chấp hành và Ban Kiểm tra xem được tài chính CLB.');else{const th=c.fin.filter(f=>f.t==='thu').reduce((a,f)=>a+f.a,0),ch=c.fin.filter(f=>f.t==='chi').reduce((a,f)=>a+f.a,0);h+=`${mine?'<p><button class="btn g" data-act="clubFin" data-id="'+id+'">Ghi khoản thu chi</button></p>':''}<div class="card scroll"><table><thead><tr><th>Ngày</th><th>Loại</th><th>Nội dung</th><th class="num">Số tiền</th></tr></thead><tbody>${c.fin.map(f=>`<tr><td>${dmy(f.d)}</td><td>${f.t==='thu'?'Thu':'Chi'}</td><td>${esc(f.c)}</td><td class="num">${vnd(f.a)}</td></tr>`).join('')}<tr><td colspan="3"><b>Số dư</b></td><td class="num"><b>${vnd(th-ch)}</b></td></tr></tbody></table></div>`}}
  if(t==='his')h+=storyList(id);
- if(t==='pub')h+=pubClubHtml(c,admin);
+ if(t==='pub'&&(admin||pubMyClub()===id))h+=pubClubHtml(c,admin);
  return h;
 }
 
@@ -712,25 +712,29 @@ function hForm(title,k,body,btn,extra){return `<h2 style="margin-bottom:14px">${
 async function readImgs(files){const out=[];for(const f of files){if(f&&f.size){const d=await readImg(f);if(d)out.push(d)}}return out}
 /* ---------- Trang công khai: CLB gửi nội dung, Hội duyệt rồi mới lên trang chủ ---------- */
 const PUB_KIND={'ho-so':'Hồ sơ CLB','tin':'Tin tức','tb':'Thông báo','ls':'Dấu mốc lịch sử'};
-const PUB_ST={cho:['Chờ Hội duyệt','y'],ok:['Đang hiện trên trang chủ','g'],no:['Hội chưa duyệt','r'],cu:['Đã thay bằng bản mới','']};
+const PUB_ST={clb:['Chờ CLB duyệt','y'],cho:['CLB đã duyệt · chờ Hội duyệt','y'],ok:['Đang hiện trên trang chủ','g'],no:['Hội chưa duyệt','r'],cu:['Đã thay bằng bản mới','']};
 function pubInit(){if(!S.pubs)S.pubs=DEMO?[{id:'pb-mau1',sample:true,club:'k2',clubName:'CLB GOLF G&L 9295',kind:'tin',title:'CLB G&L 9295 tổ chức giải giao hữu tháng 7',d:'2027-06-12',by:'Quản trị CLB GOLF G&L 9295',st:'cho',note:'',data:{body:'Giải giao hữu thường kỳ của CLB, chào đón golfer các CLB bạn tham dự. Nội dung mẫu để thử tính năng duyệt.',img:''}}]:[]}
+const pubClubAdm=cid=>me().role==='CLB'&&me().club===cid;
+const pubMyClub=()=>me().role==='CLB'?me().club:me().role==='GF'?(G(me().gf)||{}).club:null;
 const pubTag=st=>{const [t,c]=PUB_ST[st]||['—',''];return `<span class="tag ${c}">${t}</span>`};
 function pubItemHtml(p,mod){return `<div class="item"><div class="row sp" style="gap:8px;flex-wrap:wrap"><b>${esc(PUB_KIND[p.kind]||p.kind)}${p.title?': '+esc(p.title):''}</b>${pubTag(p.st)}</div>
  <p class="muted" style="margin:4px 0">${esc(p.clubName||C(p.club).name)} · gửi ${dmy(p.d)} · ${esc(p.by||'')}${p.sample?' · <span class="tag">Nội dung mẫu</span>':''}</p>
  ${p.kind==='ho-so'?`<p style="margin:4px 0">${esc((p.data.intro||'').slice(0,220))}</p><p class="muted" style="margin:0">${(p.data.board||[]).map(r=>esc(r.t+': '+r.n)).join(' · ')}</p>`:`<p style="margin:4px 0;white-space:pre-line">${esc((p.data.body||p.data.desc||'').slice(0,300))}</p>`}
  ${p.data.img?`<img src="${p.data.img}" alt="" style="max-width:220px;border-radius:10px;margin-top:6px">`:''}
  ${p.note?`<p class="note r" style="margin:6px 0 0">Ghi chú của Hội: ${esc(p.note)}</p>`:''}
+ ${p.st==='clb'&&(pubClubAdm(p.club)||can('mod'))?`<div class="row" style="margin-top:8px"><button class="btn g s" data-pact="cok" data-id="${p.id}">CLB duyệt, gửi lên Hội</button><button class="btn o s" data-pact="no" data-id="${p.id}">Chưa duyệt</button></div>`:''}
  ${mod&&p.st==='cho'?`<div class="row" style="margin-top:8px"><button class="btn g s" data-pact="ok" data-id="${p.id}">Duyệt lên trang chủ</button><button class="btn o s" data-pact="no" data-id="${p.id}">Chưa duyệt</button></div>`:''}
  ${mod&&p.st==='ok'?`<div class="row" style="margin-top:8px"><button class="btn o s" data-pact="hide" data-id="${p.id}">Gỡ khỏi trang chủ</button></div>`:''}</div>`}
-function pubClubHtml(c,admin){pubInit();const mine=S.pubs.filter(p=>p.club===c.id).slice().reverse();const live=S.pubs.find(p=>p.club===c.id&&p.kind==='ho-so'&&p.st==='ok');
- return `<p class="muted">Những gì CLB muốn giới thiệu ra ngoài: hồ sơ, ban điều hành, tin tức, thông báo, dấu mốc lịch sử. Gửi lên, Văn phòng Hội duyệt rồi mới hiện trên trang chủ <a href="/" target="_blank" rel="noopener">hnga.vncentre.net</a>.</p>
- ${admin?`<div class="row" style="flex-wrap:wrap"><button class="btn g" data-pact="hoso" data-id="${c.id}">Cập nhật hồ sơ công khai</button><button class="btn o" data-pact="tin" data-id="${c.id}">Đăng tin tức</button><button class="btn o" data-pact="tb" data-id="${c.id}">Đăng thông báo</button><button class="btn o" data-pact="ls" data-id="${c.id}">Đề xuất dấu mốc lịch sử</button></div>`:''}
+function pubClubHtml(c,admin){pubInit();const member=me().role==='GF'&&pubMyClub()===c.id;const all=S.pubs.filter(p=>p.club===c.id);const mine=(admin?all:all.filter(p=>p.by===myName())).slice().reverse();const wait=all.filter(p=>p.st==='clb');const live=S.pubs.find(p=>p.club===c.id&&p.kind==='ho-so'&&p.st==='ok');
+ return `<p class="muted">Những gì CLB muốn giới thiệu ra ngoài: hồ sơ, ban điều hành, tin tức, thông báo, dấu mốc lịch sử. Duyệt hai lớp: thành viên gửi, <b>quản trị CLB duyệt</b>, rồi <b>Văn phòng Hội duyệt</b> mới hiện trên trang chủ <a href="/" target="_blank" rel="noopener">hnga.vncentre.net</a>. Bài do quản trị CLB đăng thì coi như CLB đã duyệt.</p>
+ ${admin?`<div class="row" style="flex-wrap:wrap"><button class="btn g" data-pact="hoso" data-id="${c.id}">Cập nhật hồ sơ công khai</button><button class="btn o" data-pact="tin" data-id="${c.id}">Đăng tin tức</button><button class="btn o" data-pact="tb" data-id="${c.id}">Đăng thông báo</button><button class="btn o" data-pact="ls" data-id="${c.id}">Đề xuất dấu mốc lịch sử</button></div>`:member?`<div class="row" style="flex-wrap:wrap"><button class="btn g" data-pact="tin" data-id="${c.id}">Gửi tin tức</button><button class="btn o" data-pact="tb" data-id="${c.id}">Gửi thông báo</button></div>`:''}
+ ${admin&&wait.length?`<h2 class="sec">Thành viên gửi, chờ CLB duyệt <span class="tag y">${wait.length}</span></h2><div class="list">${wait.map(p=>pubItemHtml(p,false)).join('')}</div>`:''}
  <h2 class="sec">Hồ sơ đang hiện trên trang chủ</h2>${live?pubItemHtml(live,false):'<p class="empty">Chưa có. Trang chủ đang hiện tên CLB, Chủ tịch, Tổng Thư ký theo danh sách của Hội.</p>'}
- <h2 class="sec">Nội dung đã gửi</h2><div class="list">${mine.map(p=>pubItemHtml(p,can('mod'))).join('')||'<p class="empty">CLB chưa gửi nội dung nào.</p>'}</div>`}
-function pubQueueHtml(){if(!can('mod'))return '';pubInit();const q=S.pubs.filter(p=>p.st==='cho');
+ <h2 class="sec">${admin?'Toàn bộ nội dung của CLB':'Nội dung bạn đã gửi'}</h2><div class="list">${mine.filter(p=>!(admin&&p.st==='clb')).map(p=>pubItemHtml(p,can('mod'))).join('')||'<p class="empty">CLB chưa gửi nội dung nào.</p>'}</div>`}
+function pubQueueHtml(){if(me().role==='GF'){const cid=pubMyClub();return cid?`<div class="card" style="margin-bottom:16px"><div class="row sp" style="flex-wrap:wrap;gap:8px"><div><b>CLB của bạn: ${esc(C(cid).name)}</b><p class="muted" style="margin:2px 0 0">Gửi tin tức, thông báo để CLB duyệt và đưa lên trang chủ Hội.</p></div><button class="btn g" data-act="club" data-id="${cid}">Mở trang CLB</button></div></div>`:''}if(!can('mod'))return '';pubInit();const q=S.pubs.filter(p=>p.st==='cho');
  return `<div class="card" style="margin-bottom:16px"><div class="row sp"><h2 style="margin:0">Chờ duyệt lên trang chủ <span class="tag ${q.length?'y':''}">${q.length}</span></h2><a class="btn o s" href="/" target="_blank" rel="noopener">Xem trang chủ</a></div>
  <p class="muted" style="margin:6px 0 10px">CLB gửi hồ sơ, tin tức, thông báo, dấu mốc lịch sử. Chỉ nội dung được duyệt mới hiện công khai.</p><div class="list">${q.map(p=>pubItemHtml(p,true)).join('')||'<p class="empty">Không có nội dung chờ duyệt.</p>'}</div></div>`}
-function pubForm(kind,c){const pf=(t,b)=>`<h2 style="margin-bottom:6px">${t}</h2><p class="muted" style="margin-top:0">${esc(c.name)} · gửi xong sẽ chờ Văn phòng Hội duyệt.</p><form class="form" data-pform="${kind}" data-club="${c.id}">${b}<div class="row full"><button class="btn g">Gửi Hội duyệt</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`;
+function pubForm(kind,c){const pf=(t,b)=>`<h2 style="margin-bottom:6px">${t}</h2><p class="muted" style="margin-top:0">${esc(c.name)} · ${pubClubAdm(c.id)||can('mod')?'gửi xong sẽ chờ Văn phòng Hội duyệt':'gửi xong sẽ chờ quản trị CLB duyệt, rồi đến Văn phòng Hội'}.</p><form class="form" data-pform="${kind}" data-club="${c.id}">${b}<div class="row full"><button class="btn g">Gửi duyệt</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`;
  if(kind==='hoso'){const last=S.pubs.filter(p=>p.club===c.id&&p.kind==='ho-so').at(-1),d=last?last.data:{};const board=(d.board||(c.org&&c.org.roles||[]).filter(r=>r.n).map(r=>({t:r.t,n:r.n}))).map(r=>r.t+': '+r.n).join('\n')||('Chủ tịch: '+(c.pres||'')+'\nTổng Thư ký: '+(c.ttk||''));
   return pf('Hồ sơ công khai của CLB',`<label class="f full">Giới thiệu ngắn<textarea name="intro" rows="4" maxlength="1200" required>${esc(d.intro||c.intro||'')}</textarea></label>
   <label class="f">Năm thành lập<input name="founded" inputmode="numeric" maxlength="4" value="${esc(d.founded||'')}"></label><label class="f">Trang Facebook (nếu có)<input name="fb" type="url" value="${esc(d.fb||'')}" placeholder="https://facebook.com/…"></label>
@@ -740,23 +744,27 @@ function pubForm(kind,c){const pf=(t,b)=>`<h2 style="margin-bottom:6px">${t}</h2
  if(kind==='ls'){const evs=(S.events||[]).filter(e=>e.scope===c.id&&e.st!=='no');
   return pf('Đề xuất dấu mốc lịch sử lên trang chủ',evs.length?`<label class="f full">Chọn dấu mốc trong mục Lịch sử của CLB<select name="ev" required>${opts(evs.map(e=>[e.id,evDate(e)+' · '+e.title]))}</select></label>`:'<p class="note">CLB chưa có dấu mốc nào trong tab Lịch sử. Thêm dấu mốc ở tab đó trước, rồi quay lại đây đề xuất.</p>')}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pact]');if(!b)return;pubInit();const a=b.dataset.pact,id=b.dataset.id;
- if(['hoso','tin','tb','ls'].includes(a)){modal(pubForm(a,C(id)));return}
- const p=S.pubs.find(x=>x.id===id);if(!p||!can('mod'))return;
+ if(['hoso','tin','tb','ls'].includes(a)){const adm=pubClubAdm(id)||can('mod');if(!adm&&!(['tin','tb'].includes(a)&&pubMyClub()===id))return;modal(pubForm(a,C(id)));return}
+ const p=S.pubs.find(x=>x.id===id);if(!p)return;const cadm=pubClubAdm(p.club)&&p.st==='clb';
+ if(a==='cok'&&(cadm||can('mod')&&p.st==='clb')){p.st='cho';p.clubOk=myName();p.clubOkD=TODAY;save();render();toast('CLB đã duyệt, đã gửi lên Văn phòng Hội');return}
+ if(a==='no'&&cadm){modal(`<h2 style="margin-bottom:10px">Chưa duyệt nội dung này</h2><form class="form" data-pform="reject" data-id="${p.id}"><label class="f full">Lý do, để thành viên sửa lại<textarea name="note" rows="3" required></textarea></label><div class="row full"><button class="btn r">Gửi lý do</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`);return}
+ if(!can('mod'))return;
  if(a==='ok'){if(p.kind==='ho-so'){S.pubs.forEach(x=>{if(x!==p&&x.club===p.club&&x.kind==='ho-so'&&x.st==='ok')x.st='cu'});const c=S.clubs.find(x=>x.id===p.club);if(c&&p.data.intro)c.intro=p.data.intro}
   p.st='ok';p.note='';p.okBy=myName();p.okD=TODAY;save();render();toast('Đã duyệt, nội dung sẽ hiện trên trang chủ');return}
  if(a==='no'){modal(`<h2 style="margin-bottom:10px">Chưa duyệt nội dung này</h2><form class="form" data-pform="reject" data-id="${p.id}"><label class="f full">Lý do, để CLB sửa lại<textarea name="note" rows="3" required></textarea></label><div class="row full"><button class="btn r">Gửi lại cho CLB</button><button type="button" class="btn o" data-act="close">Huỷ</button></div></form>`);return}
  if(a==='hide'){p.st='no';p.note='Văn phòng Hội đã gỡ khỏi trang chủ';save();render();toast('Đã gỡ khỏi trang chủ')}});
 document.addEventListener('submit',async ev=>{const f=ev.target.closest('form[data-pform]');if(!f)return;ev.preventDefault();pubInit();
  const k=f.dataset.pform,d=new FormData(f),v=n=>String(d.get(n)??'').trim();
- if(k==='reject'){const p=S.pubs.find(x=>x.id===f.dataset.id);if(p){p.st='no';p.note=v('note')}save();close();render();toast('Đã gửi lý do cho CLB');return}
- const c=C(f.dataset.club);const base={id:'pb'+Date.now(),club:c.id,clubName:c.name,d:TODAY,by:myName(),st:'cho',note:''};
+ if(k==='reject'){const p=S.pubs.find(x=>x.id===f.dataset.id);if(p&&(can('mod')||pubClubAdm(p.club)&&p.st==='clb')){p.st='no';p.note=v('note');p.noBy=myName()}save();close();render();toast('Đã gửi lý do cho CLB');return}
+ const c=C(f.dataset.club);const adm=pubClubAdm(c.id)||can('mod');if(!adm&&!((k==='tin'||k==='tb')&&pubMyClub()===c.id)){close();return}
+ const base={id:'pb'+Date.now(),club:c.id,clubName:c.name,d:TODAY,by:myName(),st:adm?'cho':'clb',note:'',...(adm?{clubOk:myName(),clubOkD:TODAY}:{})};
  if(k==='hoso'){const img=await readImg(d.get('img'));const last=S.pubs.filter(p=>p.club===c.id&&p.kind==='ho-so').at(-1);
   const board=v('board').split('\n').map(l=>l.split(':')).filter(x=>x.length>1&&x.slice(1).join(':').trim()).map(x=>({t:x[0].trim(),n:x.slice(1).join(':').trim()})).slice(0,20);
   S.pubs.push({...base,kind:'ho-so',title:'',data:{intro:v('intro'),founded:v('founded').replace(/\D/g,'').slice(0,4),fb:/^https:\/\//.test(v('fb'))?v('fb'):'',board,logo:img||(last&&last.data.logo)||''}})}
  if(k==='tin'||k==='tb'){const img=await readImg(d.get('img'));if(img&&!d.get('consent')){toast('Cần xác nhận người trong ảnh đã đồng ý');return}S.pubs.push({...base,kind:k,title:v('title'),data:{body:v('body'),img}})}
  if(k==='ls'){const e=(S.events||[]).find(x=>x.id===v('ev'));if(!e){close();return}const ph=(e.photos||[]).find(p=>p.st==='ok'&&p.consent&&!p.kids);
   S.pubs.push({...base,kind:'ls',title:e.title,data:{ev:e.id,y:e.y,dd:e.d||'',desc:e.desc||'',place:e.place||'',img:ph?ph.img:''}})}
- try{save()}catch(err){toast('Không lưu được: bộ nhớ trên máy đã đầy');return}close();render();toast('Đã gửi, chờ Văn phòng Hội duyệt')});
+ try{save()}catch(err){toast('Không lưu được: bộ nhớ trên máy đã đầy');return}close();render();toast(adm?'Đã gửi, chờ Văn phòng Hội duyệt':'Đã gửi, chờ quản trị CLB duyệt')});
 
 let REC=null;
 function recUi(id){
